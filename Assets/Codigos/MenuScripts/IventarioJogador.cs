@@ -439,7 +439,7 @@ public class IventarioJogador : MonoBehaviour
     }
 
     // Nome para mostrar (ex: Item_LataVermelha vira Lata Vermelha)
-    private static string NomeDoItem(DadosItem item)
+    public static string NomeDoItem(DadosItem item)
     {
         string nome = item.Nome.Replace("(Clone)", "").Trim();
 

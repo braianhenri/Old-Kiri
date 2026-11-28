@@ -6,14 +6,14 @@ using UnityEngine.UI;
 /// <summary>
 /// Liga o menu de batalha existente (Navegacao), o GerenciadorBatalha (turnos), o InimigoBatalha
 /// (regioes, dano, animacoes) e a vida do jogador (BarraHP). NAO cuida de como a batalha comeca:
-/// a entrada no combate fica a cargo da integracao com o mapa. Para testar a cena sozinha,
-/// "iniciarAutomaticamente" comeca a batalha ao apertar Play.
+/// a entrada no combate fica a cargo da integracao com o mapa ("iniciarAutomaticamente" comeca a
+/// batalha assim que a cena carrega).
 /// Teclas: setas + Enter/Espaco no menu; na escolha de regiao setas, Enter/Espaco (ou mouse) e
-/// Esc/Backspace para voltar; F5 reinicia a batalha de teste.
+/// Esc/Backspace para voltar. Em Items aparecem os itens do inventario do Xomi (setas, Enter, Esc).
 /// </summary>
 public class ControladorCombate : MonoBehaviour
 {
-    private enum Fase { Aguardando, Menu, EscolhendoRegiao, Resolvendo, Fim }
+    private enum Fase { Aguardando, Menu, EscolhendoRegiao, EscolhendoItem, Resolvendo, Fim }
 
     [Header("Referencias")]
     [SerializeField] private GerenciadorBatalha gerenciador;
@@ -30,12 +30,14 @@ public class ControladorCombate : MonoBehaviour
     [SerializeField] private RectTransform fundoBatalha;
     [SerializeField] private Image flashDano;
 
-    [Header("Teste da cena")]
+    [Header("Inicio")]
     [SerializeField] private bool iniciarAutomaticamente = true;
 
+    [Header("Itens (inventario do Xomi)")]
+    [Tooltip("Painel do menu de acoes (Atacar, Items, Conversar, Fugir). A lista de itens aparece no mesmo lugar.")]
+    [SerializeField] private RectTransform painelAcoes;
+
     [Header("Regras")]
-    [SerializeField] private int curativosIniciais = 3;
-    [SerializeField] private int curaPorCurativo = 30;
     [SerializeField] private float chanceFuga = 0.6f;
     [SerializeField] private float chanceCritico = 0.1f;
     [SerializeField] private float multiplicadorCritico = 1.5f;
@@ -61,7 +63,7 @@ public class ControladorCombate : MonoBehaviour
     };
 
     private Fase fase = Fase.Aguardando;
-    private int curativos;
+    private ListaItensBatalha listaItens;
     private bool inimigoCalmo;
     private bool janelaDesvioAberta;
     private bool desvioFeito;
@@ -115,12 +117,11 @@ private void Tocar(SomBatalha.Evento evento)
         navegacao.OnOpcaoConfirmada += AoConfirmarOpcao;
         inimigo.OnVidaMudou += AoVidaInimigoMudar;
 
-        curativos = curativosIniciais;
         AoVidaInimigoMudar(inimigo.VidaAtual, inimigo.VidaMaxima);
         vidaInimigoExibida = vidaInimigoAlvo;
         navegacao.entradaAtiva = false;
 
-        StartCoroutine(IniciarBatalhaDeTeste());
+        StartCoroutine(IniciarBatalha());
     }
 
     private void OnDestroy()
@@ -129,8 +130,10 @@ private void Tocar(SomBatalha.Evento evento)
         if (inimigo != null) inimigo.OnVidaMudou -= AoVidaInimigoMudar;
     }
 
-    private IEnumerator IniciarBatalhaDeTeste()
+    private IEnumerator IniciarBatalha()
     {
+        // garante que o tempo nao chegou parado de outra cena (inventario, pausa, fade)
+        Time.timeScale = 1f;
         yield return null;
         if (!iniciarAutomaticamente || gerenciador.ObterEstadoAtual() != GerenciadorBatalha.EstadoBatalha.Inativo)
             yield break;
@@ -143,7 +146,7 @@ private void Tocar(SomBatalha.Evento evento)
                 float t = 0f;
                 while (t < 3.4f)
                 {
-                    t += Time.deltaTime;
+                    t += Time.unscaledDeltaTime;
                     if (t > 0.5f && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))) break;
                     yield return null;
                 }
@@ -151,6 +154,7 @@ private void Tocar(SomBatalha.Evento evento)
         }
 
         yield return null;
+        Time.timeScale = 1f;
         gerenciador.AtivarBatalha();
     }
 
@@ -161,12 +165,6 @@ private void Tocar(SomBatalha.Evento evento)
         {
             vidaInimigoExibida = Mathf.MoveTowards(vidaInimigoExibida, vidaInimigoAlvo, Time.deltaTime * 0.8f);
             preenchimentoVidaInimigo.localScale = new Vector3(vidaInimigoExibida, 1f, 1f);
-        }
-
-        if (Input.GetKeyDown(KeyCode.F5))
-        {
-            ReiniciarTeste();
-            return;
         }
 
         // desvio do ataque do inimigo (so vale dentro da janela)
@@ -182,6 +180,13 @@ private void Tocar(SomBatalha.Evento evento)
                 Tocar(SomBatalha.Evento.Desvio);
 
             }
+        }
+
+        // lista de itens do inventario
+        if (fase == Fase.EscolhendoItem)
+        {
+            if (Time.frameCount != frameDeEntrada) AtualizarEscolhaItem();
+            return;
         }
 
         if (fase != Fase.EscolhendoRegiao || Time.frameCount == frameDeEntrada) return;
@@ -237,7 +242,7 @@ private void Tocar(SomBatalha.Evento evento)
         switch (indice)
         {
             case 0: EntrarEscolhaRegiao(); break;
-            case 1: UsarItem(); break;
+            case 1: AbrirListaItens(); break;
             case 2: StartCoroutine(Conversar()); break;
             case 3: StartCoroutine(TentarFugir()); break;
         }
@@ -404,34 +409,170 @@ private IEnumerator ResolverAtaque(TipoRegiao tipo)
         gerenciador.FinalizarTurnoJogador();
     }
 
-    // ---------- itens ----------
+    // ---------- itens (inventario do Xomi) ----------
 
-    private void UsarItem()
+    private void AbrirListaItens()
     {
-        if (curativos <= 0)
+        if (listaItens == null && textoMensagem != null)
+            listaItens = ListaItensBatalha.Criar(painelAcoes, textoMensagem);
+
+        if (listaItens == null)
         {
-            Mensagem("Xomi não tem mais curativos.");
+            Debug.LogWarning("ControladorCombate: o campo 'Painel Acoes' nao foi ligado, nao da para mostrar os itens.", this);
+            Mensagem("Xomi não consegue abrir os itens agora.");
             return;
         }
 
-        if (barraHPJogador != null && barraHPJogador.ObterVidaAtual() >= barraHPJogador.ObterVidaMaxima())
+        if (!listaItens.Abrir())
         {
-            Mensagem("A vida de Xomi já está cheia.");
+            Mensagem("Xomi não tem nenhum item.");
             return;
         }
 
-        fase = Fase.Resolvendo;
+        fase = Fase.EscolhendoItem;
+        frameDeEntrada = Time.frameCount;
         navegacao.entradaAtiva = false;
-        StartCoroutine(UsarCurativo());
+        ultimoMouse = Input.mousePosition;
+        MostrarItemSelecionado();
     }
 
-    private IEnumerator UsarCurativo()
+    private void AtualizarEscolhaItem()
     {
-        curativos--;
-        gerenciador.CurarJogador(curaPorCurativo);
-        Tocar(SomBatalha.Evento.Curar);
+        if (Input.GetKeyDown(KeyCode.UpArrow)) MoverItem(-1);
+        else if (Input.GetKeyDown(KeyCode.DownArrow)) MoverItem(1);
 
-        Mensagem("Xomi usa um curativo e recupera " + curaPorCurativo + " de vida.\nCurativos restantes: " + curativos);
+        // mouse: passar por cima seleciona, clicar confirma
+        bool mudou;
+        if (Input.mousePosition != ultimoMouse)
+        {
+            ultimoMouse = Input.mousePosition;
+            if (listaItens.SelecionarPorMouse(ultimoMouse, out mudou) && mudou)
+            {
+                Tocar(SomBatalha.Evento.Selecionar);
+                MostrarItemSelecionado();
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace))
+        {
+            FecharListaItens();
+        }
+        else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space))
+        {
+            ConfirmarItem();
+        }
+        else if (Input.GetMouseButtonDown(0) && listaItens.SelecionarPorMouse(Input.mousePosition, out mudou))
+        {
+            if (mudou) MostrarItemSelecionado();
+            ConfirmarItem();
+        }
+    }
+
+    private void MoverItem(int delta)
+    {
+        if (!listaItens.Mover(delta)) return;
+        Tocar(SomBatalha.Evento.Selecionar);
+        MostrarItemSelecionado();
+    }
+
+    private void FecharListaItens()
+    {
+        listaItens.Fechar();
+        fase = Fase.Menu;
+        navegacao.entradaAtiva = true;
+        Mensagem("O que Xomi vai fazer?");
+    }
+
+    private void MostrarItemSelecionado()
+    {
+        int slot = listaItens.Slot;
+        DadosItem item = EstadoXomi.Itens[slot];
+        Mensagem(IventarioJogador.NomeDoItem(item) + " (" + EstadoXomi.Quantidades[slot] + "x)\n" + EfeitoDoItem(item) + "\nEnter: usar   Esc: voltar");
+    }
+
+    private static string EfeitoDoItem(DadosItem item)
+    {
+        if (item.Valor == 0) return "Não pode ser usado";
+
+        string valor = item.Valor.ToString("+#;-#");
+        switch (item.Caracteristica)
+        {
+            case CaracteristicaItem.RecuperarVida: return "Recupera " + item.Valor + " de vida";
+            case CaracteristicaItem.Vida: return "Recupera " + item.Valor + " de vida";
+            case CaracteristicaItem.Forca: return valor + " de Força";
+            case CaracteristicaItem.Defesa: return valor + " de Defesa";
+            case CaracteristicaItem.Sorte: return valor + " de Sorte";
+            default: return "Não pode ser usado";
+        }
+    }
+
+    // Devolve o motivo de nao poder usar agora (o item nao e gasto), ou null se pode.
+    private string MotivoParaNaoUsar(DadosItem item)
+    {
+        if (item.Caracteristica == CaracteristicaItem.Nenhuma || item.Valor == 0)
+            return IventarioJogador.NomeDoItem(item) + " não pode ser usado.";
+
+        if (item.Caracteristica == CaracteristicaItem.RecuperarVida || item.Caracteristica == CaracteristicaItem.Vida)
+            return VidaJogador.EstaCheia ? "A vida de Xomi já está cheia." : null;
+
+        if (atributosJogador == null || atributosJogador.atributos == null)
+            return "Xomi não consegue usar isso agora.";
+
+        return null;
+    }
+
+    private void ConfirmarItem()
+    {
+        int slot = listaItens.Slot;
+        DadosItem item = EstadoXomi.Itens[slot];
+        if (item == null)
+        {
+            FecharListaItens();
+            return;
+        }
+
+        string recusa = MotivoParaNaoUsar(item);
+        if (recusa != null)
+        {
+            Mensagem(recusa); // continua na lista, o turno nao e gasto
+            return;
+        }
+
+        listaItens.Fechar();
+        fase = Fase.Resolvendo;
+        Tocar(SomBatalha.Evento.Confirmar);
+        StartCoroutine(UsarItem(slot));
+    }
+
+    private IEnumerator UsarItem(int slot)
+    {
+        DadosItem item = EstadoXomi.Itens[slot];
+        string nome = IventarioJogador.NomeDoItem(item);
+        string mensagem;
+
+        if (item.Caracteristica == CaracteristicaItem.RecuperarVida || item.Caracteristica == CaracteristicaItem.Vida)
+        {
+            int antes = VidaJogador.Atual;
+            gerenciador.CurarJogador(item.Valor);
+            mensagem = "Xomi usa " + nome + " e recupera " + (VidaJogador.Atual - antes) + " de vida.";
+        }
+        else
+        {
+            // mesmo efeito do menu do inventario: soma no atributo e guarda para as outras cenas
+            int total = atributosJogador.atributos.Somar(item.Caracteristica, item.Valor);
+            mensagem = "Xomi usa " + nome + ": " + EfeitoDoItem(item) + " (agora " + total + ").";
+        }
+
+        // gasta uma unidade do inventario
+        EstadoXomi.Quantidades[slot]--;
+        if (EstadoXomi.Quantidades[slot] <= 0)
+        {
+            EstadoXomi.Quantidades[slot] = 0;
+            EstadoXomi.Itens[slot] = null;
+        }
+
+        Tocar(SomBatalha.Evento.Curar);
+        Mensagem(mensagem);
         yield return new WaitForSeconds(1.1f);
         gerenciador.FinalizarTurnoJogador();
     }
@@ -596,7 +737,7 @@ private IEnumerator ResolverAtaque(TipoRegiao tipo)
         if (fundoBatalha != null) fundoBatalha.anchoredPosition = fundoPosOriginal;
     }
 
-    // ================= fim e reinicio =================
+    // ================= fim da batalha =================
 
     private void AoBatalhaTerminar()
     {
@@ -610,37 +751,10 @@ private IEnumerator ResolverAtaque(TipoRegiao tipo)
 
         switch (gerenciador.ObterEstadoAtual())
         {
-            case GerenciadorBatalha.EstadoBatalha.Vitoria: Mensagem("Taison caiu. Vitória!\nF5: recomeçar o teste"); break;
-            case GerenciadorBatalha.EstadoBatalha.Derrota: Mensagem("Xomi desabou... Derrota.\nF5: recomeçar o teste"); break;
-            case GerenciadorBatalha.EstadoBatalha.Fuga: Mensagem("Xomi fugiu do beco.\nF5: recomeçar o teste"); break;
+            case GerenciadorBatalha.EstadoBatalha.Vitoria: Mensagem("Taison caiu. Vitória!"); break;
+            case GerenciadorBatalha.EstadoBatalha.Derrota: Mensagem("Xomi desabou... Derrota."); break;
+            case GerenciadorBatalha.EstadoBatalha.Fuga: Mensagem("Xomi fugiu do beco."); break;
         }
-    }
-
-    private void ReiniciarTeste()
-    {
-        StopAllCoroutines();
-        if (timing != null) timing.Esconder();
-        if (som != null) som.RecomecarMusica();
-
-
-        if (flashDano != null) flashDano.color = new Color(0.7f, 0.1f, 0.25f, 0f);
-        if (fundoBatalha != null) fundoBatalha.anchoredPosition = fundoPosOriginal;
-
-        inimigo.Resetar();
-        if (barraHPJogador != null) barraHPJogador.Restaurar();
-        gerenciador.ReiniciarParaTeste();
-
-        curativos = curativosIniciais;
-        inimigoCalmo = false;
-        janelaDesvioAberta = false;
-        desvioFeito = false;
-        bonusContraAtaque = false;
-        fase = Fase.Aguardando;
-        navegacao.entradaAtiva = false;
-        vidaInimigoExibida = 1f;
-        vidaInimigoAlvo = 1f;
-
-        StartCoroutine(IniciarBatalhaDeTeste());
     }
 
     // ================= interface =================

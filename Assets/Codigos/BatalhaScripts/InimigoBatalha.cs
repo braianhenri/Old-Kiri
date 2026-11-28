@@ -292,12 +292,12 @@ public class InimigoBatalha : MonoBehaviour
         troncoSemCabeca = f[4];
         regioes = new List<RegiaoCorpo>
         {
-            NovaRegiao(TipoRegiao.Cabeca, "Cabeça", 40, 2f, 0.70f, new RectInt(11, 106, 42, 39), f[3], new RectInt(11, 106, 42, 39), 1),
-            NovaRegiao(TipoRegiao.BracoArmado, "Braço da faca", 24, 1.5f, 0.75f, new RectInt(0, 35, 27, 53), f[0], new RectInt(0, 35, 27, 53), 0),
+            NovaRegiao(TipoRegiao.Cabeca, "Cabeça", 40, 2f, 0.35f, new RectInt(24, 118, 16, 14), f[3], new RectInt(11, 106, 42, 39), 1),
+            NovaRegiao(TipoRegiao.BracoArmado, "Braço da faca", 24, 1.5f, 0.75f, new RectInt(3, 40, 21, 43), f[0], new RectInt(0, 35, 27, 53), 0),
             NovaRegiao(TipoRegiao.Tronco, "Tronco", 45, 1f, 0.95f, new RectInt(10, 29, 57, 86), null, new RectInt(10, 29, 57, 86), 0),
-            NovaRegiao(TipoRegiao.BracoLivre, "Braço livre", 24, 1.5f, 0.75f, new RectInt(49, 64, 22, 28), f[1], new RectInt(49, 64, 22, 28), 0),
-            NovaRegiao(TipoRegiao.PernaEsquerda, "Perna esquerda", 24, 1.25f, 0.85f, new RectInt(15, 0, 27, 40), f[2], new RectInt(15, 0, 27, 40), 0),
-            NovaRegiao(TipoRegiao.PernaDireita, "Perna direita", 24, 1.25f, 0.85f, new RectInt(54, 0, 27, 37), f[5], new RectInt(54, 0, 27, 37), 0)
+            NovaRegiao(TipoRegiao.BracoLivre, "Braço livre", 24, 1.5f, 0.75f, new RectInt(52, 67, 16, 22), f[1], new RectInt(49, 64, 22, 28), 0),
+            NovaRegiao(TipoRegiao.PernaEsquerda, "Perna esquerda", 24, 1.25f, 0.85f, new RectInt(18, 3, 21, 33), f[2], new RectInt(15, 0, 27, 40), 0),
+            NovaRegiao(TipoRegiao.PernaDireita, "Perna direita", 24, 1.25f, 0.85f, new RectInt(57, 3, 21, 31), f[5], new RectInt(54, 0, 27, 37), 0)
         };
     }
 

@@ -28,9 +28,9 @@ public class GerenciadorBatalha : MonoBehaviour
     #region Estados de Batalha
     public enum EstadoBatalha
     {
-        Inativo,      // Batalha não iniciada
+        Inativo,      // Batalha nï¿½o iniciada
         Andamento,    // Batalha em progresso
-        TurnoJogador, // Esperando ação do jogador
+        TurnoJogador, // Esperando aï¿½ï¿½o do jogador
         TurnoInimigo, // IA do inimigo agindo
         Vitoria,      // Jogador venceu
         Derrota,      // Jogador perdeu
@@ -40,24 +40,24 @@ public class GerenciadorBatalha : MonoBehaviour
     #endregion
 
     #region Campos Serializados
-    [Header("Configuração de Batalha")]
+    [Header("Configuraï¿½ï¿½o de Batalha")]
     [SerializeField] private EstadoBatalha estadoAtual = EstadoBatalha.Inativo;
     [SerializeField] private bool permitirDebug = true;
 
-    [Header("Referências de UI")]
+    [Header("Referï¿½ncias de UI")]
     [SerializeField] private GameObject hudBatalha;
     [SerializeField] private TextMeshProUGUI textoBatalhaStatus;
     [SerializeField] private TextMeshProUGUI textoTurno;
 
-    [Header("Referências de Personagens")]
+    [Header("Referï¿½ncias de Personagens")]
     [SerializeField] private BarraHP barraHPJogador;
     [SerializeField] private AtributosJogador atributosJogador;
 
-    [Header("Configuração de Turnos")]
+    [Header("Configuraï¿½ï¿½o de Turnos")]
     [SerializeField] private float delayAcaoInimigo = 1.5f;
     [SerializeField] private float delayTransicaoEstado = 0.5f;
 
-    [Header("Áudio")]
+    [Header("ï¿½udio")]
     [SerializeField] private AudioClip somBatalhaInicio;
     [SerializeField] private AudioClip somTurnoJogador;
     [SerializeField] private AudioClip somVitoria;
@@ -93,20 +93,11 @@ public class GerenciadorBatalha : MonoBehaviour
             ProcessarLogicaBatalha();
         }
 
-        // DEBUG: Teclas para testes
-        if (permitirDebug)
-        {
-            if (Input.GetKeyDown(KeyCode.P))
-                PausarBatalha();
-            if (Input.GetKeyDown(KeyCode.R))
-                Retomar();
-            if (Input.GetKeyDown(KeyCode.F10))
-                FinalizarBatalha(true);
-        }
+        // (teclas de teste P / R / F10 removidas)
     }
     #endregion
 
-    #region Inicialização
+    #region Inicializaï¿½ï¿½o
     private void InicializarBatalha()
     {
         if (hudBatalha != null)
@@ -119,7 +110,7 @@ public class GerenciadorBatalha : MonoBehaviour
     {
         if (estadoAtual != EstadoBatalha.Inativo)
         {
-            LogWarning("Batalha já está ativa!");
+            LogWarning("Batalha jï¿½ estï¿½ ativa!");
             return;
         }
 
@@ -138,17 +129,17 @@ public class GerenciadorBatalha : MonoBehaviour
     }
     #endregion
 
-    #region Lógica de Turnos
+    #region Lï¿½gica de Turnos
     private void ProcessarLogicaBatalha()
     {
         switch (estadoAtual)
         {
             case EstadoBatalha.TurnoJogador:
-                // Aguarda ação do jogador
+                // Aguarda aï¿½ï¿½o do jogador
                 break;
 
             case EstadoBatalha.TurnoInimigo:
-                // Aguarda delay antes de executar ação inimiga
+                // Aguarda delay antes de executar aï¿½ï¿½o inimiga
                 if (!acaoInimigaIniciada && Time.time - tempoUltimaAcao >= delayAcaoInimigo)
                 {
                     acaoInimigaIniciada = true;
@@ -169,44 +160,44 @@ public class GerenciadorBatalha : MonoBehaviour
 
         TocarAudio(somTurnoJogador);
         OnTurnoMudou?.Invoke(turnoAtual);
-        Log($"Turno {turnoAtual} - Ação do Jogador");
+        Log($"Turno {turnoAtual} - Aï¿½ï¿½o do Jogador");
     }
 
     public void ExecutarAcaoJogador(int tipoAcao)
     {
         if (estadoAtual != EstadoBatalha.TurnoJogador || !esperandoAcaoJogador)
         {
-            LogWarning("Não é o turno do jogador!");
+            LogWarning("Nï¿½o ï¿½ o turno do jogador!");
             return;
         }
 
         esperandoAcaoJogador = false;
 
-        // Implementar lógica de ação baseada no tipo
+        // Implementar lï¿½gica de aï¿½ï¿½o baseada no tipo
         switch (tipoAcao)
         {
             case 0: // Ataque Normal
                 Log("Jogador executou: Ataque Normal");
                 break;
-            case 1: // Ataque Crítico
-                Log("Jogador executou: Ataque Crítico");
+            case 1: // Ataque Crï¿½tico
+                Log("Jogador executou: Ataque Crï¿½tico");
                 break;
             case 2: // Defesa
                 Log("Jogador executou: Defesa");
                 break;
             default:
-                LogWarning("Tipo de ação desconhecido: " + tipoAcao);
+                LogWarning("Tipo de aï¿½ï¿½o desconhecido: " + tipoAcao);
                 break;
         }
 
-        // Transição para turno do inimigo
+        // Transiï¿½ï¿½o para turno do inimigo
         MudarEstado(EstadoBatalha.TurnoInimigo);
         tempoUltimaAcao = Time.time;
     }
 
     private void ExecutarAcaoInimiga()
     {
-        Log("Inimigo executou ação!");
+        Log("Inimigo executou aï¿½ï¿½o!");
         if (OnAcaoInimiga != null)
             OnAcaoInimiga.Invoke();
         else
@@ -242,16 +233,6 @@ public class GerenciadorBatalha : MonoBehaviour
         Time.timeScale = 1f;
         OnBatalhaTerminou?.Invoke();
         Log("Jogador fugiu da batalha");
-    }
-
-    /// <summary>Volta ao estado inicial (para testar a cena varias vezes).</summary>
-    public void ReiniciarParaTeste()
-    {
-        estadoAtual = EstadoBatalha.Inativo;
-        turnoAtual = 0;
-        esperandoAcaoJogador = false;
-        acaoInimigaIniciada = false;
-        Time.timeScale = 1f;
     }
     #endregion
 
@@ -343,7 +324,7 @@ public class GerenciadorBatalha : MonoBehaviour
     }
     #endregion
 
-    #region Utilitários
+    #region Utilitï¿½rios
     private void TocarAudio(AudioClip clip)
     {
         if (clip != null && audioSource != null)
@@ -361,7 +342,7 @@ public class GerenciadorBatalha : MonoBehaviour
         Debug.LogWarning($"[GerenciadorBatalha] {mensagem}");
     }
 
-    // Getters públicos
+    // Getters pï¿½blicos
     public EstadoBatalha ObterEstadoAtual() => estadoAtual;
     public int ObterTurnoAtual() => turnoAtual;
     public bool EstaEsperandoAcaoJogador() => esperandoAcaoJogador;

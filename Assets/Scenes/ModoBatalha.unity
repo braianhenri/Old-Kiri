@@ -1925,8 +1925,7 @@ MonoBehaviour:
   fundoBatalha: {fileID: 730164609}
   flashDano: {fileID: 1212107852}
   iniciarAutomaticamente: 1
-  curativosIniciais: 3
-  curaPorCurativo: 30
+  painelAcoes: {fileID: 251471401}
   chanceFuga: 0.6
   chanceCritico: 0.1
   multiplicadorCritico: 1.5
@@ -2015,12 +2014,12 @@ MonoBehaviour:
     nome: "Cabe\xE7a"
     vidaMaxima: 40
     multiplicadorDano: 2
-    precisao: 0.7
+    precisao: 0.35
     areaPixels:
-      x: 11
-      y: 106
-      width: 42
-      height: 39
+      x: 24
+      y: 118
+      width: 16
+      height: 14
     destacavel: 1
     pecaSolta: {fileID: -2378017327271353873, guid: 4e2cf1ff4d7f5294da7a0d48def0e52c, type: 3}
     posicaoPeca:
@@ -2035,10 +2034,10 @@ MonoBehaviour:
     multiplicadorDano: 1.5
     precisao: 0.75
     areaPixels:
-      x: 0
-      y: 35
-      width: 27
-      height: 53
+      x: 3
+      y: 40
+      width: 21
+      height: 43
     destacavel: 1
     pecaSolta: {fileID: 6005659674614254531, guid: 4e2cf1ff4d7f5294da7a0d48def0e52c, type: 3}
     posicaoPeca:
@@ -2071,10 +2070,10 @@ MonoBehaviour:
     multiplicadorDano: 1.5
     precisao: 0.75
     areaPixels:
-      x: 49
-      y: 64
-      width: 22
-      height: 28
+      x: 52
+      y: 67
+      width: 16
+      height: 22
     destacavel: 1
     pecaSolta: {fileID: 3116295489481169082, guid: 4e2cf1ff4d7f5294da7a0d48def0e52c, type: 3}
     posicaoPeca:
@@ -2089,10 +2088,10 @@ MonoBehaviour:
     multiplicadorDano: 1.25
     precisao: 0.85
     areaPixels:
-      x: 15
-      y: 0
-      width: 27
-      height: 40
+      x: 18
+      y: 3
+      width: 21
+      height: 33
     destacavel: 1
     pecaSolta: {fileID: 6693446858550655709, guid: 4e2cf1ff4d7f5294da7a0d48def0e52c, type: 3}
     posicaoPeca:
@@ -2107,10 +2106,10 @@ MonoBehaviour:
     multiplicadorDano: 1.25
     precisao: 0.85
     areaPixels:
-      x: 54
-      y: 0
-      width: 27
-      height: 37
+      x: 57
+      y: 3
+      width: 21
+      height: 31
     destacavel: 1
     pecaSolta: {fileID: -8596345098380149816, guid: 4e2cf1ff4d7f5294da7a0d48def0e52c, type: 3}
     posicaoPeca:
@@ -2389,7 +2388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   estadoAtual: 0
-  permitirDebug: 1
+  permitirDebug: 0
   hudBatalha: {fileID: 0}
   textoBatalhaStatus: {fileID: 0}
   textoTurno: {fileID: 0}
