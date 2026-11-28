@@ -1,0 +1,2 @@
+Backup antes do painel de atributos no inventario.
+Para voltar: copie IventarioJogador.cs.txt para Assets/Codigos/MenuScripts/IventarioJogador.cs (tirando o .txt) e apague Assets/Codigos/MenuScripts/PainelAtributos.cs.

@@ -136,6 +136,7 @@ public class DialogoTaison : MonoBehaviour
         dialogoAtivo = true;
         AtualizarIcone();
         if (scriptMovimento != null) scriptMovimento.enabled = false;
+        CutsceneUtil.TravarXomi(true); // zera velocidade e animacao: o Xomi fica realmente parado
         caixaDialogo.SetActive(true);
 
         // Conversa antes da escolha
@@ -154,6 +155,7 @@ public class DialogoTaison : MonoBehaviour
 
         caixaDialogo.SetActive(false);
         if (scriptMovimento != null) scriptMovimento.enabled = true;
+        CutsceneUtil.TravarXomi(false);
 
         dialogoAtivo = false;
         AtualizarIcone();

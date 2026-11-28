@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,7 +17,8 @@ public class AtributosJogador : MonoBehaviour
 
     private void AtualizarCache()
     {
-        vidaMaximaCache = 100 + atributos.vida * 5;
+        // A Vida definida no Inspector (componente Atributos) e o proprio HP maximo: Vida 100 = 100 de HP.
+        vidaMaximaCache = Mathf.Max(1, atributos.vida);
         ataqueCache = 10 + atributos.força * 2;
         ataqueCriticoCache = atributos.força * 10;
     }

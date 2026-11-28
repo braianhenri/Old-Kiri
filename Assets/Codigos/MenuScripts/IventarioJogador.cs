@@ -78,6 +78,9 @@ public class IventarioJogador : MonoBehaviour
             textoInventario.SetActive(false);
         }
 
+        // painel com os atributos do Xomi ao lado do inventario
+        PainelAtributos.Criar(painelInventario, GetComponent<Atributos>(), GetComponent<AtributosJogador>(), descricaoItemTela != null ? descricaoItemTela.font : null);
+
         CriarTextosQuantidade();
         RegistrarEventosDosItens();
         OcultarItensNaTela();

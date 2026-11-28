@@ -47,6 +47,7 @@ public class DialogoBuraco : MonoBehaviour
 
     IEnumerator MostrarDialogo()
     {
+        CutsceneUtil.TravarXomi(true); // Xomi fica parado durante a fala
         caixaDialogo.SetActive(true);
         texto.text = "";
 
@@ -86,6 +87,7 @@ public class DialogoBuraco : MonoBehaviour
             rostoImagem.sprite = rostos[0];
 
         yield return new WaitForSeconds(tempoAteSumir);
+        CutsceneUtil.TravarXomi(false);
         caixaDialogo.SetActive(false);
     }
 }

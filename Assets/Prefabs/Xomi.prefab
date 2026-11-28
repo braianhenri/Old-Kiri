@@ -219,6 +219,7 @@ MonoBehaviour:
   painelInventario: {fileID: 0}
   imagensItens: []
   textoInventario: {fileID: 0}
+  botaoUsar: {fileID: 0}
   tamanhoFonteQuantidade: 30
   deslocamentoQuantidade: {x: -79, y: 0}
   larguraQuantidade: 36
@@ -234,7 +235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd5be1a5e3b7bc44979123e106207d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vida: 2
+  vida: 100
   "for\xE7a": 0
   defesa: 0
   sorte: 0

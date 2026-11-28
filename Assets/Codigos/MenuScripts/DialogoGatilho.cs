@@ -47,6 +47,7 @@ public class DialogoGatilho : MonoBehaviour
 
     IEnumerator MostrarDialogo()
     {
+        CutsceneUtil.TravarXomi(true); // Xomi fica parado durante a fala
         caixaDialogo.SetActive(true);
         texto.text = "";
 
@@ -82,6 +83,7 @@ public class DialogoGatilho : MonoBehaviour
             rostoImagem.sprite = rostoParado;
 
         yield return new WaitForSeconds(tempoAteSumir);
+        CutsceneUtil.TravarXomi(false);
         caixaDialogo.SetActive(false);
     }
 }

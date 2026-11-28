@@ -130,6 +130,7 @@ void OnTriggerEnter2D(Collider2D outro)
     {
         if (scriptMovimento != null) scriptMovimento.enabled = false;
         if (scriptsExtrasTravar != null) foreach (var s in scriptsExtrasTravar) if (s != null) s.enabled = false;
+        CutsceneUtil.TravarXomi(true); // zera velocidade e animacao: o Xomi fica realmente parado
         caixaDialogo.SetActive(true);
 
         // Conversa antes da escolha
@@ -211,6 +212,7 @@ void OnTriggerEnter2D(Collider2D outro)
         caixaDialogo.SetActive(false);
         if (scriptMovimento != null) scriptMovimento.enabled = true;
         if (scriptsExtrasTravar != null) foreach (var s in scriptsExtrasTravar) if (s != null) s.enabled = true;
+        CutsceneUtil.TravarXomi(false);
     }
 
     void LateUpdate()
