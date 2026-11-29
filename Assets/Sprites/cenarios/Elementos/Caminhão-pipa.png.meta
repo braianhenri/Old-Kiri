@@ -1,0 +1,389 @@
+fileFormatVersion: 2
+guid: 011b79bccd317be4998c4affe96c567e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3468660802328483349
+    second: "Caminh\xE3o-pipa pixel art azul e branco_0"
+  - first:
+      213: -1776619525101047580
+    second: "Caminh\xE3o-pipa pixel art azul e branco_1"
+  - first:
+      213: 6216865018257684881
+    second: "Caminh\xE3o-pipa pixel art azul e branco_2"
+  - first:
+      213: -6194074121939888314
+    second: "Caminh\xE3o-pipa pixel art azul e branco_3"
+  - first:
+      213: 4333481025264720706
+    second: "Caminh\xE3o-pipa pixel art azul e branco_4"
+  - first:
+      213: -7446372722894528098
+    second: "Caminh\xE3o-pipa pixel art azul e branco_5"
+  - first:
+      213: 4168226607759639403
+    second: "Caminh\xE3o-pipa pixel art azul e branco_6"
+  - first:
+      213: -8246607127042681865
+    second: "Caminh\xE3o-pipa pixel art azul e branco_7"
+  - first:
+      213: -8539685791556328223
+    second: "Caminh\xE3o-pipa pixel art azul e branco_8"
+  - first:
+      213: -4289306970095078366
+    second: "Caminh\xE3o-pipa pixel art azul e branco_9"
+  - first:
+      213: 8949806791463933940
+    second: "Caminh\xE3o-pipa pixel art azul e branco_10"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_0"
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 1487
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9a3e6c067dcdfc0800000000000000
+      internalID: -3468660802328483349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_1"
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 1493
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0345174fd2857e0800000000000000
+      internalID: -1776619525101047580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_2"
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1481
+        width: 73
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1993dc5bbcdb64650800000000000000
+      internalID: 6216865018257684881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_3"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 39
+        width: 965
+        height: 1419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6475559576a3a0aa0800000000000000
+      internalID: -6194074121939888314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_4"
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1279
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b9ccf580e932c30800000000000000
+      internalID: 4333481025264720706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_5"
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 1183
+        width: 101
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91a6ba067b29a890800000000000000
+      internalID: -7446372722894528098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_6"
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 1211
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6348daf30488d930800000000000000
+      internalID: 4168226607759639403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_7"
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 1030
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f39a66a28a2e8d80800000000000000
+      internalID: -8246607127042681865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_8"
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 983
+        width: 93
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e4a5dc8401fc7980800000000000000
+      internalID: -8539685791556328223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_9"
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 769
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22430e259025974c0800000000000000
+      internalID: -4289306970095078366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Caminh\xE3o-pipa pixel art azul e branco_10"
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 61
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f71695dbd9143c70800000000000000
+      internalID: 8949806791463933940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      "Caminh\xE3o-pipa pixel art azul e branco_0": -3468660802328483349
+      "Caminh\xE3o-pipa pixel art azul e branco_1": -1776619525101047580
+      "Caminh\xE3o-pipa pixel art azul e branco_10": 8949806791463933940
+      "Caminh\xE3o-pipa pixel art azul e branco_2": 6216865018257684881
+      "Caminh\xE3o-pipa pixel art azul e branco_3": -6194074121939888314
+      "Caminh\xE3o-pipa pixel art azul e branco_4": 4333481025264720706
+      "Caminh\xE3o-pipa pixel art azul e branco_5": -7446372722894528098
+      "Caminh\xE3o-pipa pixel art azul e branco_6": 4168226607759639403
+      "Caminh\xE3o-pipa pixel art azul e branco_7": -8246607127042681865
+      "Caminh\xE3o-pipa pixel art azul e branco_8": -8539685791556328223
+      "Caminh\xE3o-pipa pixel art azul e branco_9": -4289306970095078366
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
