@@ -13,6 +13,8 @@ using UnityEngine.SceneManagement;
 
 public class DialogoTaison : MonoBehaviour
 {
+    public static string CenaAnteriorBatalha { get; set; }
+
     [Header("Interacao (apertar botao pra conversar)")]
     public GameObject iconeInteracao;           // a sprite/imagem do "aperte E"
     public KeyCode teclaInteracao = KeyCode.E;
@@ -266,6 +268,8 @@ public class DialogoTaison : MonoBehaviour
     {
         if (batalhaIniciada) yield break;
         batalhaIniciada = true;
+
+        CenaAnteriorBatalha = SceneManager.GetActiveScene().name;
 
         CutsceneUtil.TravarXomi(true);
         TelaFade fade = TelaFade.Criar(0f);

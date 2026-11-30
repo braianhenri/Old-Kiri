@@ -7,7 +7,7 @@ using TMPro;
 /// Controla o fluxo, turnos, estados e eventos da batalha
 /// </summary>
 public class GerenciadorBatalha : MonoBehaviour
-{
+{       
     #region Singleton
     public static GerenciadorBatalha Instancia { get; private set; }
 
@@ -22,6 +22,14 @@ public class GerenciadorBatalha : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    public void EncerrarParaRetornarAoCenario()
+    {
+        Time.timeScale = 1f;
+        if (Instancia == this)
+            Instancia = null;
+        Destroy(gameObject);
     }
     #endregion
 
@@ -78,7 +86,7 @@ public class GerenciadorBatalha : MonoBehaviour
     public static event Action OnBatalhaIniciou;
     public static event Action OnBatalhaTerminou;
     public static event Action OnAcaoInimiga;
-    #endregion
+    #endregion      
 
     #region MonoBehaviour
     private void Start()

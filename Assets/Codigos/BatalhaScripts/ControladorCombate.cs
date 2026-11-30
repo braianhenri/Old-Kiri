@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Liga o menu de batalha existente (Navegacao), o GerenciadorBatalha (turnos), o InimigoBatalha
@@ -754,6 +755,13 @@ private IEnumerator ResolverAtaque(TipoRegiao tipo)
             case GerenciadorBatalha.EstadoBatalha.Vitoria: Mensagem("Taison caiu. Vitória!"); break;
             case GerenciadorBatalha.EstadoBatalha.Derrota: Mensagem("Xomi desabou... Derrota."); break;
             case GerenciadorBatalha.EstadoBatalha.Fuga: Mensagem("Xomi fugiu do beco."); break;
+        }
+
+        string cenaAnterior = DialogoTaison.CenaAnteriorBatalha;
+        if (!string.IsNullOrEmpty(cenaAnterior) && cenaAnterior != SceneManager.GetActiveScene().name)
+        {
+            gerenciador.EncerrarParaRetornarAoCenario();
+            SceneManager.LoadScene(cenaAnterior);
         }
     }
 
