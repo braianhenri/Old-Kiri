@@ -107,7 +107,14 @@ public class DialogoTaison : MonoBehaviour
             opcoes = new OpcaoDialogo[]
             {
                 Op("Nossa.. que tragédia, e vc foi atrás de quem fez isso?",
-                    T(Quem.Taison, "Fui, meu filho… mas ninguém viu nada. Deixa pra lá.")),
+                    T(Quem.Taison, "Eu fui atrás da policia para descobrir quem fez…"),
+                    T(Quem.Jogador, "E então??"),
+                    T(Quem.Taison, "Não deu muito certo"),
+                    T(Quem.Taison, "Quando cheguei na delegacia seu policial me olhou com uma cara de desprezo…"),
+                    T(Quem.Taison, "Me tratou quase como um animal, perguntando se não tinha sido algum familiar meu"),
+                    T(Quem.Taison, "ou alguem que eu conhecesse…"),
+                    T(Quem.Taison, "e agora eu tento pagar as contas com oq da..."),
+                    T(Quem.Jogador, "Preciso falar isso pro seu senhorio")),
                 Op("é uma pena mesmo…"),
                 Op("entendi, tenha um ótimo dia")
             }
@@ -223,6 +230,7 @@ void Start()
         if (scriptMovimento != null) scriptMovimento.enabled = true;
         CutsceneUtil.TravarXomi(false);
 
+        ArmarSenhorio();
         dialogoAtivo = false;
         AtualizarIcone();
     }
@@ -410,6 +418,7 @@ IEnumerator IniciarBatalha()
             MostrarSetaSenhorio();
         }
 
+        ArmarSenhorio();
         if (scriptMovimento != null) scriptMovimento.enabled = true;
         CutsceneUtil.TravarXomi(false);
         dialogoAtivo = false;
@@ -616,6 +625,16 @@ IEnumerator IniciarBatalha()
     }
 
     // Depois da conversa: a seta guia volta, agora apontando para o Senhorio
+    [Header("Final com o Senhorio")]
+    [Tooltip("Liberado quando a conversa/luta com o Taison termina. Se ficar vazio, procura na cena.")]
+    public SenhorioFinal senhorioFinal;
+
+    void ArmarSenhorio()
+    {
+        if (senhorioFinal == null) senhorioFinal = FindFirstObjectByType<SenhorioFinal>(FindObjectsInactive.Include);
+        if (senhorioFinal != null) senhorioFinal.Armar();
+    }
+
     void MostrarSetaSenhorio()
     {
         SetaGuia seta = setaGuia != null ? setaGuia.GetComponent<SetaGuia>() : FindFirstObjectByType<SetaGuia>(FindObjectsInactive.Include);

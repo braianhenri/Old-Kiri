@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ModoBatalha.unity
     guid: be7c14b32eed1f64ab7e9ec2037e48b7
+  - enabled: 1
+    path: Assets/Scenes/cena04.unity
+    guid: 5f68a9a6aef3bf744a3f0fae95ae5a27
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
