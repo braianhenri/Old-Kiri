@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -37,6 +37,13 @@ public static class EstadoXomi
 
     private static readonly HashSet<string> itensColetados = new HashSet<string>();
 
+    // Sorteio da faca nos sacos de lixo.
+    public static string SacoComFaca;
+    public static bool FacaAchada;
+
+    // Ligado depois da conversa/luta com o Taison: o Xomi precisa voltar ao senhorio.
+    public static bool VoltarAoSenhorio;
+
     private static bool temAtributos;
     private static int vida;
     private static int forca;
@@ -65,6 +72,9 @@ public static class EstadoXomi
         System.Array.Clear(Itens, 0, Itens.Length);
         System.Array.Clear(Quantidades, 0, Quantidades.Length);
         itensColetados.Clear();
+        SacoComFaca = null;
+        FacaAchada = false;
+        VoltarAoSenhorio = false;
         temAtributos = false;
     }
 

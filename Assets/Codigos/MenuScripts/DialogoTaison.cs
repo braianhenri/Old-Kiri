@@ -625,14 +625,13 @@ IEnumerator IniciarBatalha()
     }
 
     // Depois da conversa: a seta guia volta, agora apontando para o Senhorio
-    [Header("Final com o Senhorio")]
-    [Tooltip("Liberado quando a conversa/luta com o Taison termina. Se ficar vazio, procura na cena.")]
-    public SenhorioFinal senhorioFinal;
+    // O senhorio espera na cena03 (ver SaidaParaSenhorio e RetornoAoSenhorio).
 
-    void ArmarSenhorio()
+void ArmarSenhorio()
     {
-        if (senhorioFinal == null) senhorioFinal = FindFirstObjectByType<SenhorioFinal>(FindObjectsInactive.Include);
-        if (senhorioFinal != null) senhorioFinal.Armar();
+        // o senhorio fica na cena03: libera a saida de baixo e aponta a seta para ela
+        EstadoXomi.VoltarAoSenhorio = true;
+        MostrarSetaSenhorio();
     }
 
     void MostrarSetaSenhorio()

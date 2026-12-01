@@ -9030,10 +9030,10 @@ MonoBehaviour:
   scriptMovimento: {fileID: 0}
   scriptsExtrasTravar: []
   larguraOpcao: 800
-  alturaOpcao: 80
-  espacoEntreOpcoes: 15
+  alturaOpcao: 100
+  espacoEntreOpcoes: 12
   margemDoXomi: 40
-  tamanhoFonteOpcao: 28
+  tamanhoFonteOpcao: 32
   itemParaDar: {fileID: 0}
   inventario: {fileID: 0}
 --- !u!82 &1245058011
@@ -10745,7 +10745,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -331.49, y: -10}
-  m_SizeDelta: {x: 166.571, y: 184.827}
+  m_SizeDelta: {x: 166.57, y: 184.83}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1425976093
 MonoBehaviour:
@@ -16132,7 +16132,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 13, y: 33}
-  m_SizeDelta: {x: 829.558, y: 239.807}
+  m_SizeDelta: {x: 829.56, y: 239.81}
   m_Pivot: {x: 0, y: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

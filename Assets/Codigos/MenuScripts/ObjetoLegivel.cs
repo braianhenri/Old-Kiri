@@ -44,6 +44,7 @@ public class ObjetoLegivel : MonoBehaviour
         Transform xomi = CutsceneUtil.AcharXomi();
         bool perto = xomi != null
             && MovimentoLiberado(xomi)
+            && !BuscaSacoLixo.UsandoTeclaE
             && Vector2.Distance(xomi.position, transform.position) <= distanciaInteracao;
 
         if (iconeInteracao != null && iconeInteracao.activeSelf != perto)
