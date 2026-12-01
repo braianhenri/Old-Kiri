@@ -31,7 +31,12 @@ public class ControladorCombate : MonoBehaviour
     [SerializeField] private RectTransform fundoBatalha;
     [SerializeField] private Image flashDano;
 
-    [Header("Inicio")]
+    [Header("Fim da batalha")]
+    [Tooltip("Cena para onde voltar quando a batalha acaba. Normalmente o Taison ja informa a cena de onde veio.")]
+    [SerializeField] private string cenaDeVolta = "cena02";
+
+    
+[Header("Inicio")]
     [SerializeField] private bool iniciarAutomaticamente = true;
 
     [Header("Itens (inventario do Xomi)")]
@@ -52,6 +57,15 @@ public class ControladorCombate : MonoBehaviour
     [SerializeField] private float multiplicadorDanoFaca = 2f;
     [Tooltip("Multiplica o dano da investida (sem faca). 1 = valor original.")]
     [SerializeField] private float multiplicadorDanoInvestida = 1.2f;
+
+    [Header("Dificuldade")]
+    [Tooltip("Multiplica TODO o dano que o Xomi causa. Menor = luta mais dificil. 1 = valor original.")]
+    [SerializeField] private float multiplicadorDanoJogador = 0.8f;
+
+    [Header("Rendicao do inimigo")]
+    // O golpe que seria fatal deixa o inimigo com 1 de vida (nada e destruido) e ele arrega.
+    [TextArea(1, 3)]
+    [SerializeField] private string falaRendicao = "Não faça isso comigo... pera, vamos conversar.";
 
 
 
@@ -77,6 +91,16 @@ public class ControladorCombate : MonoBehaviour
     private Vector2 fundoPosOriginal;
     private TimingAtaque timing;
     private SomBatalha som;
+    private bool rendeu;
+
+    // (a rendicao agora acontece dentro do InimigoBatalha.ReceberDano)
+
+    private IEnumerator Rendicao()
+    {
+        rendeu = true;
+        Mensagem(inimigo.Nome + ":\n" + falaRendicao);
+        yield return new WaitForSeconds(3f);
+    }
 
 
     // ================= ciclo de vida =================
@@ -117,6 +141,7 @@ private void Tocar(SomBatalha.Evento evento)
 
         navegacao.OnOpcaoConfirmada += AoConfirmarOpcao;
         inimigo.OnVidaMudou += AoVidaInimigoMudar;
+        inimigo.poupaNoGolpeFatal = true; // golpe fatal deixa ele com 1 de vida e ele arrega
 
         AoVidaInimigoMudar(inimigo.VidaAtual, inimigo.VidaMaxima);
         vidaInimigoExibida = vidaInimigoAlvo;
@@ -381,7 +406,7 @@ private IEnumerator ResolverAtaque(TipoRegiao tipo)
         }
 
         int ataque = atributosJogador != null ? atributosJogador.Ataque() : 10;
-        float dano = ataque * r.multiplicadorDano * Random.Range(0.9f, 1.1f) * fatorTiming;
+        float dano = ataque * r.multiplicadorDano * Random.Range(0.9f, 1.1f) * fatorTiming * multiplicadorDanoJogador;
         bool critico = perfeito || (fatorTiming >= 1f && Random.value < chanceCritico + sorte * 0.02f);
         if (critico) dano *= multiplicadorCritico;
         int danoFinal = Mathf.Max(1, Mathf.RoundToInt(dano));
@@ -401,8 +426,10 @@ private IEnumerator ResolverAtaque(TipoRegiao tipo)
         yield return StartCoroutine(inimigo.AguardarLivre());
         yield return new WaitForSeconds(0.4f);
 
-        if (res.derrotou)
+        if (res.derrotou || res.arregou)
         {
+            // em vez de morrer, o inimigo arrega e pede para conversar
+            yield return StartCoroutine(Rendicao());
             gerenciador.FinalizarBatalha(true);
             yield break;
         }
@@ -740,29 +767,50 @@ private IEnumerator ResolverAtaque(TipoRegiao tipo)
 
     // ================= fim da batalha =================
 
-    private void AoBatalhaTerminar()
+private void AoBatalhaTerminar()
     {
         fase = Fase.Fim;
         navegacao.entradaAtiva = false;
         inimigo.MostrarRealce(null);
+        StartCoroutine(EncerrarBatalha(gerenciador.ObterEstadoAtual()));
+    }
 
-        Tocar(gerenciador.ObterEstadoAtual() == GerenciadorBatalha.EstadoBatalha.Vitoria ? SomBatalha.Evento.Vitoria
-            : gerenciador.ObterEstadoAtual() == GerenciadorBatalha.EstadoBatalha.Derrota ? SomBatalha.Evento.Derrota
-            : SomBatalha.Evento.Fuga);
-
-        switch (gerenciador.ObterEstadoAtual())
+    // UNICO lugar que decide o que acontece quando a batalha acaba (vitoria, derrota ou fuga).
+    // Para criar a rendicao por vida baixa, e so chamar gerenciador.FinalizarBatalha(...) / outro resultado daqui.
+    private IEnumerator EncerrarBatalha(GerenciadorBatalha.EstadoBatalha estado)
+    {
+        ResultadoBatalha resultado;
+        switch (estado)
         {
-            case GerenciadorBatalha.EstadoBatalha.Vitoria: Mensagem("Taison caiu. Vitória!"); break;
-            case GerenciadorBatalha.EstadoBatalha.Derrota: Mensagem("Xomi desabou... Derrota."); break;
-            case GerenciadorBatalha.EstadoBatalha.Fuga: Mensagem("Xomi fugiu do beco."); break;
+            case GerenciadorBatalha.EstadoBatalha.Vitoria:
+                resultado = ResultadoBatalha.Vitoria;
+                Tocar(SomBatalha.Evento.Vitoria);
+                Mensagem(rendeu ? inimigo.Nome + " se rendeu. Vitória!" : "Taison caiu. Vitória!");
+                break;
+            case GerenciadorBatalha.EstadoBatalha.Derrota:
+                resultado = ResultadoBatalha.Derrota;
+                Tocar(SomBatalha.Evento.Derrota);
+                Mensagem("Xomi desabou... Derrota.");
+                VidaJogador.Definir(VidaJogador.Maxima); // volta de pe, com a vida cheia
+                break;
+            default:
+                resultado = ResultadoBatalha.Fuga;
+                Tocar(SomBatalha.Evento.Fuga);
+                Mensagem("Xomi fugiu do beco.");
+                break;
         }
 
-        string cenaAnterior = DialogoTaison.CenaAnteriorBatalha;
-        if (!string.IsNullOrEmpty(cenaAnterior) && cenaAnterior != SceneManager.GetActiveScene().name)
-        {
-            gerenciador.EncerrarParaRetornarAoCenario();
-            SceneManager.LoadScene(cenaAnterior);
-        }
+        yield return new WaitForSecondsRealtime(2.2f);
+
+        // volta para a cena onde a luta comecou (cena02, conversa com o Taison)
+        string cena = string.IsNullOrEmpty(RetornoBatalha.Cena) ? cenaDeVolta : RetornoBatalha.Cena;
+        RetornoBatalha.Resultado = resultado;
+        // se a batalha foi aberta direto (sem passar pelo dialogo), registra a cena de volta mesmo assim
+        if (string.IsNullOrEmpty(RetornoBatalha.Cena)) RetornoBatalha.Cena = cena;
+
+        TelaFade fade = TelaFade.Criar(0f);
+        yield return StartCoroutine(fade.Animar(1f, 0.8f));
+        SceneManager.LoadScene(cena);
     }
 
     // ================= interface =================

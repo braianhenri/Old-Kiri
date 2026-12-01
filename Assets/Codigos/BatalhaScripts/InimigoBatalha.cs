@@ -22,6 +22,7 @@ public class InimigoBatalha : MonoBehaviour
         public int danoAplicado;
         public bool partePerdida;
         public bool derrotou;
+    public bool arregou;
         public bool atordoou;
     }
 
@@ -77,6 +78,8 @@ public class InimigoBatalha : MonoBehaviour
     private int vidaAtual;
     private int vidaMaximaConhecida;
     private bool derrotado;
+    /// <summary>Se true, um golpe que seria fatal deixa o inimigo com 1 de vida (nada e destruido) e ele arrega. Definido pelo ControladorCombate.</summary>
+    [System.NonSerialized] public bool poupaNoGolpeFatal = false;
     private bool atordoado;
     private EstadoInimigo estado = EstadoInimigo.Parado;
     private int animacoesAtivas;
@@ -403,8 +406,23 @@ public class InimigoBatalha : MonoBehaviour
         dano = Mathf.Max(1, dano);
         res.danoAplicado = dano;
 
-        vidaAtual = Mathf.Max(0, vidaAtual - dano);
-        r.vidaAtual = Mathf.Max(0, r.vidaAtual - dano);
+        // golpe fatal: se o inimigo arrega, ele fica com 1 de vida e nada e destruido
+        bool arregou = false;
+        int vidaDepois = vidaAtual - dano;
+        int vidaRegiaoDepois = r.vidaAtual - dano;
+        bool fatal = vidaDepois <= 0; // so a vida TOTAL decide; perder uma parte nao mata
+        if (poupaNoGolpeFatal && fatal)
+        {
+            arregou = true;
+            vidaDepois = 1;
+            vidaRegiaoDepois = Mathf.Max(1, vidaRegiaoDepois);
+        }
+
+        // cabeca e tronco nunca sao destruidos: so dao mais (ou menos) dano
+        if ((tipo == TipoRegiao.Cabeca || tipo == TipoRegiao.Tronco) && vidaRegiaoDepois < 1) vidaRegiaoDepois = 1;
+
+        vidaAtual = Mathf.Max(0, vidaDepois);
+        r.vidaAtual = Mathf.Max(0, vidaRegiaoDepois);
         if (OnVidaMudou != null) OnVidaMudou.Invoke(vidaAtual, vidaTotalMaxima);
 
         bool perdeu = r.vidaAtual <= 0;
@@ -414,7 +432,7 @@ public class InimigoBatalha : MonoBehaviour
             if (OnRegiaoPerdida != null) OnRegiaoPerdida.Invoke(r);
         }
 
-        bool morreu = vidaAtual <= 0 || (perdeu && (tipo == TipoRegiao.Tronco || tipo == TipoRegiao.Cabeca));
+        bool morreu = vidaAtual <= 0;
         if (tipo == TipoRegiao.Cabeca && !perdeu && dano >= r.vidaMaxima * 0.4f)
         {
             atordoado = true;
@@ -423,6 +441,7 @@ public class InimigoBatalha : MonoBehaviour
 
         res.partePerdida = perdeu;
         res.derrotou = morreu;
+        res.arregou = arregou;
         if (morreu)
         {
             derrotado = true;

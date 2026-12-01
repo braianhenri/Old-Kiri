@@ -20,7 +20,21 @@ public class InteracaoCasa : MonoBehaviour
     void Start()
     {
         if (avisoE) avisoE.SetActive(false);
+        if (RetornoBatalha.Voltando) { VoltarDaBatalha(); return; }
         if (npc) npc.SetActive(false);
+    }
+
+    // Voltando da batalha: a interacao da casa ja aconteceu, entao o Taison ja esta no lugar e as guias somem.
+    void VoltarDaBatalha()
+    {
+        usou = true;
+        if (setaGuia) setaGuia.SetActive(false);
+        var cm = GameObject.Find("CaixaMissao"); if (cm) cm.SetActive(false);
+        if (npc)
+        {
+            if (posicaoDoNpc) npc.transform.position = posicaoDoNpc.position;
+            npc.SetActive(true);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D o)

@@ -30,7 +30,11 @@ public class IntroCena02 : MonoBehaviour
 
     IEnumerator Start()
     {
-        // comeca preto (a cena03 terminou escura) e clareia
+        // voltando da batalha: quem cuida da cena e o DialogoTaison, entao a intro do senhorio nao repete
+        if (RetornoBatalha.Voltando) yield break;
+
+        
+// comeca preto (a cena03 terminou escura) e clareia
         TelaFade fade = TelaFade.Criar(1f);
         CutsceneUtil.TravarXomi(true);
         yield return null;

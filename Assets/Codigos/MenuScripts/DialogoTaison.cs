@@ -73,6 +73,62 @@ public class DialogoTaison : MonoBehaviour
     public float tempoFadeBatalha = 1f;
     private bool batalhaIniciada;
 
+    static Fala T(Quem q, string t, bool dar = false) { return new Fala { quem = q, texto = t, daItemDepois = dar }; }
+    static OpcaoDialogo Op(string t, params Fala[] r) { return new OpcaoDialogo { textoOpcao = t, resposta = r }; }
+
+    [Header("Vitoria: Taison entrega o dinheiro")]
+    [Tooltip("Falas do Taison depois que o Xomi vence. A fala marcada com 'Da Item Depois' entrega o item de dinheiro.")]
+    public Fala[] falasEntregaDinheiro = new Fala[]
+    {
+        T(Quem.Taison, "Parabéns menino… você ganhou"),
+        T(Quem.Taison, "Toma, pode pegar, é tudo que eu tenho", true),
+        T(Quem.Taison, "É pouco, mas é oque eu tenho… fala que eu preciso morar nessa casa"),
+        T(Quem.Taison, "não tenho mas aonde ir, já tiraram tudo que eu tinha quando cheguei aqui… ")
+    };
+
+    [Tooltip("1a escolha depois da entrega. A opcao 1 continua a conversa; as outras encerram e o Xomi leva o dinheiro ao Senhorio.")]
+    public OpcaoDialogo[] opcoesAposVitoria = new OpcaoDialogo[]
+    {
+        Op("Nossa… mas oq aconteceu com você para se ta nessa situação?",
+            T(Quem.Taison, "A meu filho a história é longa"),
+            T(Quem.Taison, "quando cheguei aqui, tinha apenas 100 Mamo’s"),
+            T(Quem.Taison, "encontrei o senhorio e aluguei essa casa humilde"),
+            T(Quem.Taison, "porém enquanto eu estava no meu trabalho, invadiram minha casa e pegaram tudo que eu tinha…")),
+        Op("Obrigado senhor Taison, tenha um ótimo dia"),
+        Op("...")
+    };
+
+    [Tooltip("2a escolha, depois da historia do Taison (aparece depois da opcao 1 acima).")]
+    public EscolhaSeguinte[] escolhasSeguintesAposVitoria = new EscolhaSeguinte[]
+    {
+        new EscolhaSeguinte
+        {
+            aposOpcao = 0,
+            opcoes = new OpcaoDialogo[]
+            {
+                Op("Nossa.. que tragédia, e vc foi atrás de quem fez isso?",
+                    T(Quem.Taison, "Fui, meu filho… mas ninguém viu nada. Deixa pra lá.")),
+                Op("é uma pena mesmo…"),
+                Op("entendi, tenha um ótimo dia")
+            }
+        }
+    };
+
+    [Header("Dinheiro e seta de volta ao Senhorio")]
+    [Tooltip("Item de dinheiro que o Taison entrega (objeto Item DESLIGADO na cena).")]
+    public Item itemDinheiro;
+    [Tooltip("Opcional: se ficar vazio, procura o inventario no Xomi")]
+    public IventarioJogador inventario;
+    [Tooltip("Onde o Senhorio esta: a seta guia aponta para ca depois da conversa.")]
+    public Transform alvoSenhorio;
+    public GameObject setaGuia;
+    [Header("Falas DEPOIS da batalha: derrota e fuga (edite aqui no Inspector)")]
+    [Tooltip("Se o Xomi perder (cair). Ele volta aqui de pé, com a vida cheia.")]
+    public Fala[] falasDerrota = { new Fala { quem = Quem.Taison, texto = "Tá vendo? Não aguenta nem um round." } };
+    [Tooltip("Se o Xomi fugir da luta.")]
+    public Fala[] falasFuga = { new Fala { quem = Quem.Taison, texto = "Foge mesmo, playboy." } };
+
+
     [System.Serializable]
     public class EscolhaSeguinte
     {
@@ -93,11 +149,19 @@ public class DialogoTaison : MonoBehaviour
     private bool dialogoAtivo = false;
     private int escolha = -1;
 
-    void Start()
+void Start()
     {
         caixaDialogo.SetActive(false);
         if (painelOpcoes != null) painelOpcoes.SetActive(false);
         if (iconeInteracao != null) iconeInteracao.SetActive(false);
+
+        // voltando da batalha: reabre a conversa com o Taison
+        if (RetornoBatalha.Voltando && RetornoBatalha.Cena == SceneManager.GetActiveScene().name)
+        {
+            jaFalou = true;
+            dialogoAtivo = true;
+            StartCoroutine(AoVoltarDaBatalha(RetornoBatalha.Resultado));
+        }
     }
 
     bool PodeInteragir()
@@ -253,8 +317,9 @@ public class DialogoTaison : MonoBehaviour
             }
 
             // Escolha seguinte: depois dessa resposta, o jogador escolhe de novo
-            if (lista == opcoes)
-                foreach (EscolhaSeguinte e in escolhasSeguintes)
+            EscolhaSeguinte[] seguintes = lista == opcoes ? escolhasSeguintes : (lista == opcoesAposVitoria ? escolhasSeguintesAposVitoria : null);
+            if (seguintes != null)
+                foreach (EscolhaSeguinte e in seguintes)
                     if (e.aposOpcao == idx && e.opcoes.Length > 0)
                     {
                         yield return StartCoroutine(Escolher(e.opcoes));
@@ -264,12 +329,21 @@ public class DialogoTaison : MonoBehaviour
     }
 
     // Fade leve para preto e troca para a cena de batalha. Roda uma unica vez.
-    IEnumerator IniciarBatalha()
+IEnumerator IniciarBatalha()
     {
         if (batalhaIniciada) yield break;
         batalhaIniciada = true;
 
-        CenaAnteriorBatalha = SceneManager.GetActiveScene().name;
+        // guarda de onde o Xomi saiu para voltar exatamente para cá depois da luta
+        RetornoBatalha.Limpar();
+        RetornoBatalha.Cena = SceneManager.GetActiveScene().name;
+        CenaAnteriorBatalha = RetornoBatalha.Cena;
+        GameObject jogador = GameObject.FindGameObjectWithTag("Player");
+        if (jogador != null)
+        {
+            RetornoBatalha.PosicaoXomi = jogador.transform.position;
+            RetornoBatalha.TemPosicao = true;
+        }
 
         CutsceneUtil.TravarXomi(true);
         TelaFade fade = TelaFade.Criar(0f);
@@ -277,6 +351,69 @@ public class DialogoTaison : MonoBehaviour
 
         Time.timeScale = 1f;
         SceneManager.LoadScene(cenaBatalha);
+    }
+
+    // Depois da batalha (vitoria, derrota ou fuga): clareia a tela, devolve o Xomi ao lugar e o Taison fala.
+    IEnumerator AoVoltarDaBatalha(ResultadoBatalha resultado)
+    {
+        TelaFade fade = TelaFade.Criar(1f);
+        CutsceneUtil.TravarXomi(true);
+        if (scriptMovimento != null) scriptMovimento.enabled = false;
+        yield return null;
+        RetornoBatalha.Resultado = ResultadoBatalha.Nenhum; // so limpa depois que a IntroCena02 já viu que está voltando
+
+        if (RetornoBatalha.TemPosicao)
+        {
+            GameObject jogador = GameObject.FindGameObjectWithTag("Player");
+            if (jogador != null)
+            {
+                jogador.transform.position = RetornoBatalha.PosicaoXomi;
+                Rigidbody2D rb = jogador.GetComponent<Rigidbody2D>();
+                if (rb != null) { rb.position = RetornoBatalha.PosicaoXomi; rb.velocity = Vector2.zero; }
+                Physics2D.SyncTransforms();
+            }
+        }
+
+        // sem posicao salva (batalha aberta direto): coloca o Xomi ao lado do Taison, onde a conversa acontece
+        if (!RetornoBatalha.TemPosicao)
+        {
+            GameObject jog = GameObject.FindGameObjectWithTag("Player");
+            if (jog != null)
+            {
+                Vector3 perto = transform.position + new Vector3(-2.5f, -1.2f, 0f);
+                perto.z = jog.transform.position.z;
+                jog.transform.position = perto;
+                Rigidbody2D rbJog = jog.GetComponent<Rigidbody2D>();
+                if (rbJog != null) { rbJog.position = perto; rbJog.velocity = Vector2.zero; }
+                Physics2D.SyncTransforms();
+            }
+        }
+
+        yield return StartCoroutine(fade.Animar(0f, tempoFadeBatalha));
+
+        Fala[] falas = falasFuga;
+        if (resultado == ResultadoBatalha.Vitoria) falas = falasEntregaDinheiro;
+        else if (resultado == ResultadoBatalha.Derrota) falas = falasDerrota;
+
+        if (falas != null && falas.Length > 0)
+        {
+            caixaDialogo.SetActive(true);
+            foreach (Fala fala in falas) yield return StartCoroutine(DigitarTexto(fala));
+            caixaDialogo.SetActive(false);
+        }
+
+        if (resultado == ResultadoBatalha.Vitoria)
+        {
+            // o jogador escolhe: sair com o dinheiro ou continuar conversando
+            yield return StartCoroutine(Escolher(opcoesAposVitoria));
+            caixaDialogo.SetActive(false);
+            MostrarSetaSenhorio();
+        }
+
+        if (scriptMovimento != null) scriptMovimento.enabled = true;
+        CutsceneUtil.TravarXomi(false);
+        dialogoAtivo = false;
+        AtualizarIcone();
     }
 
     void LateUpdate()
@@ -440,5 +577,50 @@ public class DialogoTaison : MonoBehaviour
         if (faces.Length > 0 && rostoImagem != null) rostoImagem.sprite = faces[0];
 
         yield return new WaitForSeconds(tempoEntreFalas);
+
+        if (fala.daItemDepois) DarItem();
+    }
+
+    // Entrega o item de dinheiro (mesmo mecanismo da Tulipa) e mostra o aviso na tela
+    void DarItem()
+    {
+        if (itemDinheiro == null)
+        {
+            Debug.LogWarning("DialogoTaison: uma fala esta marcada para dar item, mas 'Item Dinheiro' esta vazio.", this);
+            return;
+        }
+
+        if (inventario == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null) inventario = p.GetComponentInParent<IventarioJogador>();
+            if (inventario == null) inventario = FindFirstObjectByType<IventarioJogador>();
+        }
+
+        if (inventario == null)
+        {
+            Debug.LogWarning("DialogoTaison: nao achei o IventarioJogador para entregar o dinheiro.", this);
+            return;
+        }
+
+        if (inventario.AdicionarItem(itemDinheiro))
+        {
+            Canvas canvasAviso = caixaDialogo != null ? caixaDialogo.GetComponentInParent<Canvas>() : null;
+            TMP_FontAsset fonteAviso = textoFala != null ? textoFala.font : null;
+            PopupItemRecebido.Mostrar(itemDinheiro.SpriteItem, 1, canvasAviso, fonteAviso);
+        }
+        else
+        {
+            Debug.LogWarning("DialogoTaison: o inventario nao aceitou o dinheiro (cheio?).", this);
+        }
+    }
+
+    // Depois da conversa: a seta guia volta, agora apontando para o Senhorio
+    void MostrarSetaSenhorio()
+    {
+        SetaGuia seta = setaGuia != null ? setaGuia.GetComponent<SetaGuia>() : FindFirstObjectByType<SetaGuia>(FindObjectsInactive.Include);
+        if (seta == null) return;
+        if (alvoSenhorio != null) seta.alvo = alvoSenhorio;
+        seta.gameObject.SetActive(true);
     }
 }
