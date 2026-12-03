@@ -41,6 +41,9 @@ public static class EstadoXomi
     public static string SacoComFaca;
     public static bool FacaAchada;
 
+    // Ligado quando o aviso "Aperte Q para abrir o inventário" já foi mostrado (primeiro item pego).
+    public static bool DicaInventarioMostrada;
+
     // Ligado depois da conversa/luta com o Taison: o Xomi precisa voltar ao senhorio.
     public static bool VoltarAoSenhorio;
 
@@ -74,6 +77,7 @@ public static class EstadoXomi
         itensColetados.Clear();
         SacoComFaca = null;
         FacaAchada = false;
+        DicaInventarioMostrada = false;
         VoltarAoSenhorio = false;
         temAtributos = false;
     }

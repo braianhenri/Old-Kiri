@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -128,7 +128,7 @@ public class IventarioJogador : MonoBehaviour
             {
                 quantidadesInventario[i]++;
 
-                MostrarMensagem("Item pego");
+                MostrarMensagem(TextoItemPego());
                 AtualizarInventarioNaTela();
 
                 return true;
@@ -142,7 +142,7 @@ public class IventarioJogador : MonoBehaviour
                 itensInventario[i] = new DadosItem(item);
                 quantidadesInventario[i] = 1;
 
-                MostrarMensagem("Item pego");
+                MostrarMensagem(TextoItemPego());
                 AtualizarInventarioNaTela();
 
                 return true;
@@ -321,6 +321,18 @@ public class IventarioJogador : MonoBehaviour
 
     // ---------- mensagens e uso ----------
 
+    // Na primeira vez que o Xomi pega um item, avisa qual botao abre o inventario.
+    private string TextoItemPego()
+    {
+        if (EstadoXomi.DicaInventarioMostrada)
+        {
+            return "Item pego";
+        }
+
+        EstadoXomi.DicaInventarioMostrada = true;
+        return "Item pego! Aperte Q para abrir o inventário";
+    }
+
     private void MostrarMensagem(string mensagem)
     {
         if (mensagemTela == null)
@@ -342,7 +354,7 @@ public class IventarioJogador : MonoBehaviour
         mensagemTela.text = mensagem;
         mensagemTela.gameObject.SetActive(true);
 
-        yield return new WaitForSecondsRealtime(2f);
+        yield return new WaitForSecondsRealtime(mensagem.Contains("Aperte Q") ? 4f : 2f);
 
         mensagemTela.gameObject.SetActive(false);
     }

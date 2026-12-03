@@ -1,0 +1,299 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+/// <summary>
+/// Moradora (Clara) no topo direito do mapa da cena02. Aperte E perto dela para conversar.
+/// O jeito que a conversa caminha decide se ela entrega o band-aid:
+///  - Xomi admite que esta machucado (direto ou depois de ela insistir) -> ganha o band-aid;
+///  - Xomi pergunta como eles aguentam e oferece ajuda -> ganha o band-aid;
+///  - Xomi se faz de forte / vai embora -> sem band-aid (pode voltar e conversar de novo).
+/// Se o Xomi ja leu o papel da lista, ela comenta isso. A interface e criada por codigo.
+/// </summary>
+public class NpcBandAid : MonoBehaviour
+{
+    [Header("Item entregue (prefab com o componente Item)")]
+    public Item itemBandAid;
+
+    [Header("Interacao")]
+    public string nome = "Clara";
+    public float distanciaInteracao = 3.2f;
+    public KeyCode teclaInteracao = KeyCode.E;
+    [Tooltip("Icone \"E\" que aparece quando o jogador esta perto (pode ficar vazio)")]
+    public GameObject iconeInteracao;
+    [Tooltip("Segundos por letra")]
+    public float velocidadeTexto = 0.03f;
+
+    private const string ChaveEntrega = "npc/clara/bandaid";
+
+    private bool conversando;
+    private int escolha;
+    private Canvas canvas;
+    private TextMeshProUGUI textoNome;
+    private TextMeshProUGUI textoFala;
+    private TextMeshProUGUI dica;
+    private readonly List<MonoBehaviour> desligados = new List<MonoBehaviour>();
+
+    private void Update()
+    {
+        if (conversando) return;
+
+        Transform xomi = CutsceneUtil.AcharXomi();
+        bool perto = xomi != null
+            && Time.timeScale > 0f
+            && !BatalhaRato.EmBatalha
+            && MovimentoLiberado(xomi)
+            && !BuscaSacoLixo.UsandoTeclaE
+            && Vector2.Distance(xomi.position, transform.position) <= distanciaInteracao;
+
+        if (iconeInteracao != null && iconeInteracao.activeSelf != perto)
+            iconeInteracao.SetActive(perto);
+
+        if (perto && Input.GetKeyDown(teclaInteracao)) StartCoroutine(Conversa());
+    }
+
+    private void OnDisable()
+    {
+        if (conversando) Encerrar();
+    }
+
+    private static bool MovimentoLiberado(Transform xomi)
+    {
+        bool achou = false;
+        foreach (MonoBehaviour mb in xomi.GetComponents<MonoBehaviour>())
+        {
+            if (mb == null || mb.GetType().Name != "NewBehaviourScript") continue;
+            achou = true;
+            if (mb.enabled) return true;
+        }
+        return !achou;
+    }
+
+    private static bool QuerAvancar()
+    {
+        return Input.GetKeyDown(KeyCode.E)
+            || Input.GetKeyDown(KeyCode.Return)
+            || Input.GetKeyDown(KeyCode.KeypadEnter)
+            || Input.GetKeyDown(KeyCode.Space)
+            || Input.GetMouseButtonDown(0);
+    }
+
+    // ================= conversa =================
+
+    private IEnumerator Conversa()
+    {
+        conversando = true;
+        if (iconeInteracao != null) iconeInteracao.SetActive(false);
+        CutsceneUtil.TravarXomi(true);
+        TravarOutros(true);
+        MontarUI();
+
+        yield return null; // ignora a tecla E que abriu a conversa
+
+        if (EstadoXomi.FoiColetado(ChaveEntrega))
+        {
+            yield return StartCoroutine(Fala(nome, "Cuida desse corte, tá? Até curativo está caro por aqui."));
+        }
+        else
+        {
+            yield return StartCoroutine(Roteiro());
+        }
+
+        Encerrar();
+    }
+
+    private IEnumerator Roteiro()
+    {
+        if (PapelLista.JaLido)
+            yield return StartCoroutine(Fala(nome, "Vi você lendo aquela lista no chão. É lá de casa... fui eu que joguei fora."));
+        else
+            yield return StartCoroutine(Fala(nome, "Ei, você aí. Tá com cara de quem não dorme faz dias."));
+
+        yield return StartCoroutine(Escolher(
+            "Tô bem. Só passando.",
+            "Foi uma noite longa. Tô machucado.",
+            "Como vocês aguentam por aqui?"));
+
+        bool ganha = false;
+
+        if (escolha == 1)
+        {
+            yield return StartCoroutine(Fala(nome, "Dá pra ver. Espera aí, eu tenho uma coisa."));
+            ganha = true;
+        }
+        else if (escolha == 0)
+        {
+            yield return StartCoroutine(Fala(nome, "Hm. Todo mundo por aqui diz isso."));
+            yield return StartCoroutine(Escolher(
+                "Na verdade, tô com um corte, sim.",
+                "Sério, tô bem. Tchau."));
+
+            if (escolha == 0)
+            {
+                yield return StartCoroutine(Fala(nome, "Eu sabia. Vem cá."));
+                ganha = true;
+            }
+            else
+            {
+                yield return StartCoroutine(Fala(nome, "Tá bom. Se mudar de ideia, eu fico por aqui."));
+            }
+        }
+        else
+        {
+            if (PapelLista.JaLido)
+                yield return StartCoroutine(Fala(nome, "Água ou pão. Luz ou remédio. A gente escolhe um e reza pro outro não faltar."));
+            else
+                yield return StartCoroutine(Fala(nome, "Um dia de cada vez. Água ou pão... a gente escolhe um e reza pro outro não faltar."));
+
+            yield return StartCoroutine(Escolher(
+                "Posso ajudar em alguma coisa?",
+                "Entendo. Boa sorte."));
+
+            if (escolha == 0)
+            {
+                yield return StartCoroutine(Fala(nome, "Só de perguntar já ajudou. Toma, é o último curativo da caixa. Você precisa mais do que eu."));
+                ganha = true;
+            }
+            else
+            {
+                yield return StartCoroutine(Fala(nome, "Obrigada por parar pra ouvir. Isso já é raro por aqui."));
+            }
+        }
+
+        if (ganha) yield return StartCoroutine(Entregar());
+    }
+
+    private IEnumerator Entregar()
+    {
+        Transform xomi = CutsceneUtil.AcharXomi();
+        IventarioJogador inv = xomi != null ? xomi.GetComponent<IventarioJogador>() : null;
+
+        if (itemBandAid == null || inv == null)
+        {
+            yield return StartCoroutine(Fala(nome, "Ih... achei que tinha um curativo aqui. Deixa pra lá."));
+            yield break;
+        }
+
+        if (inv.AdicionarItem(itemBandAid))
+        {
+            EstadoXomi.MarcarColetado(ChaveEntrega);
+            yield return StartCoroutine(Fala("", "Xomi recebeu: Band-aid."));
+        }
+        else
+        {
+            yield return StartCoroutine(Fala(nome, "Seus bolsos estão cheios. Libera espaço e volta aqui."));
+        }
+    }
+
+    // ================= interface =================
+
+    private void MontarUI()
+    {
+        canvas = UIRapida.CriarCanvas("Conversa (" + nome + ")", 4000);
+
+        RectTransform caixa = UIRapida.Caixa(canvas.transform, "CaixaFala", new Vector2(0.10f, 0.04f), new Vector2(0.90f, 0.30f));
+
+        textoNome = UIRapida.Texto(caixa, "Nome", "", 46f, TextAlignmentOptions.MidlineLeft, new Color(1f, 0.9f, 0.45f, 1f), new Vector2(0.02f, 0.78f), new Vector2(0.5f, 0.98f));
+        textoNome.fontStyle = FontStyles.Bold;
+
+        textoFala = UIRapida.Texto(caixa, "Fala", "", 42f, TextAlignmentOptions.TopLeft, Color.white, new Vector2(0.02f, 0.12f), new Vector2(0.98f, 0.78f));
+        textoFala.textWrappingMode = TextWrappingModes.Normal;
+
+        dica = UIRapida.Texto(caixa, "Dica", "E / Enter", 30f, TextAlignmentOptions.MidlineRight, new Color(0.82f, 0.62f, 1f, 1f), new Vector2(0.7f, 0f), new Vector2(0.98f, 0.14f));
+        dica.gameObject.SetActive(false);
+    }
+
+    private IEnumerator Fala(string quem, string texto)
+    {
+        textoNome.text = quem;
+        textoFala.text = texto;
+        textoFala.maxVisibleCharacters = 0;
+        dica.gameObject.SetActive(false);
+        textoFala.ForceMeshUpdate();
+
+        int total = textoFala.textInfo.characterCount;
+        int visiveis = 0;
+        float acumulado = 0f;
+
+        while (visiveis < total)
+        {
+            if (QuerAvancar())
+            {
+                visiveis = total;
+            }
+            else
+            {
+                acumulado += Time.unscaledDeltaTime;
+                while (acumulado >= velocidadeTexto && visiveis < total)
+                {
+                    acumulado -= velocidadeTexto;
+                    visiveis++;
+                }
+            }
+            textoFala.maxVisibleCharacters = visiveis;
+            yield return null;
+        }
+
+        textoFala.maxVisibleCharacters = total;
+        dica.gameObject.SetActive(true);
+
+        yield return null; // a tecla que pulou a digitacao nao pode pular a fala tambem
+        while (!QuerAvancar()) yield return null;
+
+        dica.gameObject.SetActive(false);
+    }
+
+    private IEnumerator Escolher(params string[] opcoes)
+    {
+        int n = opcoes.Length;
+        float altura = 0.075f * n + 0.03f;
+
+        RectTransform caixa = UIRapida.Caixa(canvas.transform, "CaixaOpcoes", new Vector2(0.50f, 0.31f), new Vector2(0.90f, 0.31f + altura));
+        RectTransform area = UIRapida.Painel(caixa, "AreaOpcoes", new Color(0f, 0f, 0f, 0f), Vector2.zero, Vector2.one);
+        area.offsetMin = new Vector2(10f, 10f);
+        area.offsetMax = new Vector2(-10f, -10f);
+
+        MenuRapido menu = MenuRapido.Criar(area, n, 38f);
+        yield return StartCoroutine(menu.Escolher(opcoes, false));
+        escolha = menu.Escolha;
+
+        Destroy(caixa.parent.gameObject);
+    }
+
+    private void Encerrar()
+    {
+        conversando = false;
+        if (canvas != null) Destroy(canvas.gameObject);
+        canvas = null;
+        TravarOutros(false);
+        CutsceneUtil.TravarXomi(false);
+    }
+
+    // Inventario (Q) e pausa nao podem abrir no meio da conversa
+    private void TravarOutros(bool travar)
+    {
+        if (travar)
+        {
+            desligados.Clear();
+            MonoBehaviour[] todos = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+            for (int i = 0; i < todos.Length; i++)
+            {
+                MonoBehaviour mb = todos[i];
+                if (mb == null || !mb.enabled) continue;
+                string tipo = mb.GetType().Name;
+                if (tipo == "IventarioJogador" || tipo == "PauseMenu")
+                {
+                    mb.enabled = false;
+                    desligados.Add(mb);
+                }
+            }
+        }
+        else
+        {
+            for (int i = 0; i < desligados.Count; i++)
+                if (desligados[i] != null) desligados[i].enabled = true;
+            desligados.Clear();
+        }
+    }
+}
