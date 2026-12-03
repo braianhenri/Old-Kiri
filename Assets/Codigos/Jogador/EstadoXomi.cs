@@ -14,7 +14,17 @@ public class DadosItem
     public readonly CaracteristicaItem Caracteristica;
     public readonly int Valor;
 
-    public DadosItem(Item item)
+    public DadosItem(string nome, Sprite sprite, string descricao, CaracteristicaItem caracteristica, int valor)
+    {
+        Nome = nome;
+        SpriteItem = sprite;
+        DescricaoItem = descricao;
+        Caracteristica = caracteristica;
+        Valor = valor;
+    }
+
+    
+public DadosItem(Item item)
     {
         Nome = item.name;
         SpriteItem = item.SpriteItem;
@@ -46,6 +56,10 @@ public static class EstadoXomi
 
     // Ligado depois da conversa/luta com o Taison: o Xomi precisa voltar ao senhorio.
     public static bool VoltarAoSenhorio;
+
+    // Ligado quando as falas iniciais (e o fade de acordar) da cena inicial ja foram vistas.
+    // Entrando por um save elas nao devem voltar.
+    public static bool IntroInicialVista;
 
     private static bool temAtributos;
     private static int vida;
@@ -79,6 +93,7 @@ public static class EstadoXomi
         FacaAchada = false;
         DicaInventarioMostrada = false;
         VoltarAoSenhorio = false;
+        IntroInicialVista = false;
         temAtributos = false;
     }
 
@@ -116,7 +131,42 @@ public static class EstadoXomi
         temAtributos = true;
     }
 
-    // Roda depois do Awake e antes do Start. Inclui objetos desativados
+    // ---------- usado pelo sistema de saves ----------
+
+    public static string[] ColetadosParaSave()
+    {
+        string[] lista = new string[itensColetados.Count];
+        itensColetados.CopyTo(lista);
+        return lista;
+    }
+
+    public static void RestaurarColetados(string[] ids)
+    {
+        itensColetados.Clear();
+        if (ids == null) return;
+        for (int i = 0; i < ids.Length; i++) itensColetados.Add(ids[i]);
+    }
+
+    public static void LerAtributos(out bool tem, out int v, out int f, out int d, out int s)
+    {
+        tem = temAtributos;
+        v = vida;
+        f = forca;
+        d = defesa;
+        s = sorte;
+    }
+
+    public static void DefinirAtributos(int v, int f, int d, int s)
+    {
+        vida = v;
+        forca = f;
+        defesa = d;
+        sorte = s;
+        temAtributos = true;
+    }
+
+    
+// Roda depois do Awake e antes do Start. Inclui objetos desativados
     // (na ModoBatalha o Xomi fica desativado e o Awake dele nao roda).
     private static void AoCarregarCena(Scene cena, LoadSceneMode modo)
     {

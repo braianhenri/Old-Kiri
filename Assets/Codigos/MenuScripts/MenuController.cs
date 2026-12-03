@@ -1,11 +1,11 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class MenuController : MonoBehaviour
 {
-    public void Jogar()
+public void Jogar()
     {
-        EstadoXomi.NovoJogo(); // jogo novo: inventario e atributos zerados
-        SceneManager.LoadScene("cena teste");
+        // abre a tela dos 3 saves (novo jogo / entrar / excluir)
+        MenuSaves.Abrir();
     }
 }

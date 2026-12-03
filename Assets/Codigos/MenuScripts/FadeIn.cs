@@ -13,6 +13,15 @@ public class FadeIn : MonoBehaviour
 
     void Start()
     {
+        // Entrando por um save (ou voltando a esta cena): sem o fade de acordar
+        if (EstadoXomi.IntroInicialVista)
+        {
+            painelFade.alpha = 0f;
+            painelFade.gameObject.SetActive(false);
+            Time.timeScale = 1f;
+            return;
+        }
+
         // Congela o jogo
         Time.timeScale = 0f;
 

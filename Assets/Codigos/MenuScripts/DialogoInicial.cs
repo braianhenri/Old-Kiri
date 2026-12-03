@@ -67,6 +67,9 @@ public class DialogoInicial : MonoBehaviour
         // Deixa a caixa de dialogo escondida
         caixaDialogo.SetActive(false);
 
+        // Entrando por um save (ou voltando a esta cena): as falas iniciais ja foram vistas
+        if (EstadoXomi.IntroInicialVista) return;
+
         // O Xomi acorda parado e so anda quando as falas iniciais terminarem
         if (travarDuranteAsFalas) TravarMovimento(true);
 
@@ -108,6 +111,9 @@ public class DialogoInicial : MonoBehaviour
 
         // Agora sim libera o Xomi
         if (travarDuranteAsFalas) TravarMovimento(false);
+
+        // as falas iniciais ja foram vistas (isso tambem vai para o save)
+        EstadoXomi.IntroInicialVista = true;
     }
 
     void TravarMovimento(bool travar)

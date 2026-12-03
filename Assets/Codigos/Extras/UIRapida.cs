@@ -147,6 +147,7 @@ public class MenuRapido : MonoBehaviour
         else if (cancelavel && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace)))
         {
             Escolha = -1;
+            GerenciadorSons.Tocar(Som.MenuVoltar);
             pronto = true;
         }
     }
@@ -154,6 +155,7 @@ public class MenuRapido : MonoBehaviour
     private void Mover(int delta)
     {
         int n = rotulos.Length;
+        GerenciadorSons.Tocar(Som.MenuNavegar);
         selecionado = (selecionado + delta + n) % n;
         if (selecionado < inicio) inicio = selecionado;
         if (selecionado >= inicio + maxLinhas) inicio = selecionado - maxLinhas + 1;
@@ -163,6 +165,7 @@ public class MenuRapido : MonoBehaviour
     private void Confirmar(int indice)
     {
         Escolha = indice;
+        GerenciadorSons.Tocar(Som.MenuConfirmar);
         pronto = true;
     }
 
@@ -204,7 +207,7 @@ public class MenuRapido : MonoBehaviour
 
             EventTrigger.Entry entra = new EventTrigger.Entry();
             entra.eventID = EventTriggerType.PointerEnter;
-            entra.callback.AddListener(d => { selecionado = copia; AtualizarCores(); });
+            entra.callback.AddListener(d => { if (selecionado != copia) GerenciadorSons.Tocar(Som.MenuNavegar); selecionado = copia; AtualizarCores(); });
             et.triggers.Add(entra);
 
             EventTrigger.Entry clique = new EventTrigger.Entry();

@@ -111,6 +111,18 @@ public class IventarioJogador : MonoBehaviour
         Time.timeScale = escalaTempoAnterior;
     }
 
+    /// <summary>true enquanto o painel do inventario esta aberto.</summary>
+    public bool EstaAberto
+    {
+        get { return painelInventario != null && painelInventario.activeSelf; }
+    }
+
+    /// <summary>Fecha o inventario (se estiver aberto) e devolve a escala de tempo anterior.</summary>
+    public void FecharInventario()
+    {
+        if (EstaAberto) AlternarInventario();
+    }
+
     public bool AdicionarItem(Item item)
     {
         if (item == null)
@@ -129,6 +141,7 @@ public class IventarioJogador : MonoBehaviour
                 quantidadesInventario[i]++;
 
                 MostrarMensagem(TextoItemPego());
+                GerenciadorSons.Tocar(Som.ItemPego);
                 AtualizarInventarioNaTela();
 
                 return true;
@@ -143,6 +156,7 @@ public class IventarioJogador : MonoBehaviour
                 quantidadesInventario[i] = 1;
 
                 MostrarMensagem(TextoItemPego());
+                GerenciadorSons.Tocar(Som.ItemPego);
                 AtualizarInventarioNaTela();
 
                 return true;
@@ -379,6 +393,7 @@ public class IventarioJogador : MonoBehaviour
             return;
         }
 
+        GerenciadorSons.Tocar(Som.ItemUsado);
         quantidadesInventario[posicao]--;
 
         if (quantidadesInventario[posicao] <= 0)
