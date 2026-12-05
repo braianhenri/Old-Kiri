@@ -1375,6 +1375,7 @@ MonoBehaviour:
   audioSource: {fileID: 190599845}
   somTeclado: {fileID: 8300000, guid: 31b7be92693c4b74e812f289bb95fc68, type: 3}
   intervaloSom: 0.08
+  iconeE: {fileID: 678764585}
 --- !u!114 &190599847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2804,8 +2805,8 @@ Transform:
   m_GameObject: {fileID: 480851472}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 17.6, z: 0}
-  m_LocalScale: {x: 8.648648, y: 8.648648, z: 1}
+  m_LocalPosition: {x: 1.3, y: 17.4, z: 0}
+  m_LocalScale: {x: 6.6, y: 6.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -2819,17 +2820,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 480851472}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 616945809}
+  m_Script: {fileID: 11500000, guid: 35ffabec161f9a34a9573e431b4f707f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   falas:
-  - "Cortaram a \xE1gua faz mais de um m\xEAs. S\xF3 nos sobrou isso aqui."
+  - "J\xE1 carreguei balde at\xE9 o bra\xE7o doer. Agora \xE9 o meu filho que carrega."
   rostos:
-  - {fileID: 1475449554685525463, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -6077989358996688629, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -4583064200194477209, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 7666873085463510605, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 8972886153071474817, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
+  - {fileID: 29572648633095387, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  - {fileID: 3464464075007401574, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  - {fileID: -3504116000285181509, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  - {fileID: 2745363600855555391, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  - {fileID: -7957944585429719735, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  alturaIcone: 0
 --- !u!61 &480851475
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2864,17 +2866,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1591}
+  m_Offset: {x: 0, y: -0.23650001}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.2, y: 0.37}
+    oldSize: {x: 0.48, y: 0.5}
     newSize: {x: 0.2, y: 0.37}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.11000001, y: 0.0518}
+  m_Size: {x: 0.26950002, y: 0.077}
   m_EdgeRadius: 0
 --- !u!212 &480851476
 SpriteRenderer:
@@ -2919,8 +2921,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 339058886984329331, guid: c0ed75c12ccb4564ba16116203cc403c, type: 3}
-  m_Color: {r: 0.90068513, g: 0.8736646, b: 0.84664404, a: 1}
+  m_Sprite: {fileID: 6864808681618493361, guid: 95b68e485e51c954aa778465aab3085d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -3413,8 +3415,8 @@ Transform:
   m_GameObject: {fileID: 560373491}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6, y: -18, z: 0}
-  m_LocalScale: {x: 8.648648, y: 8.648648, z: 1}
+  m_LocalPosition: {x: -6.6, y: -6.0495, z: 0}
+  m_LocalScale: {x: 6.4019995, y: 6.4019995, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -3428,17 +3430,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 560373491}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 616945809}
+  m_Script: {fileID: 11500000, guid: 35ffabec161f9a34a9573e431b4f707f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   falas:
-  - "Aqui a gente divide o que tem. N\xE3o sobra muito, mas divide."
+  - "Dizem que o caminh\xE3o vem hoje. Dizem isso toda semana."
   rostos:
-  - {fileID: 1475449554685525463, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -6077989358996688629, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -4583064200194477209, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 7666873085463510605, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 8972886153071474817, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
+  - {fileID: 29572648633095387, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  - {fileID: 3464464075007401574, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  - {fileID: -3504116000285181509, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  - {fileID: 2745363600855555391, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  - {fileID: -7957944585429719735, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  alturaIcone: 0
 --- !u!61 &560373494
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3473,17 +3476,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1591}
+  m_Offset: {x: 0, y: -0.23650001}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.2, y: 0.37}
+    oldSize: {x: 0.48, y: 0.5}
     newSize: {x: 0.2, y: 0.37}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.11000001, y: 0.0518}
+  m_Size: {x: 0.26950002, y: 0.077}
   m_EdgeRadius: 0
 --- !u!212 &560373495
 SpriteRenderer:
@@ -3528,8 +3531,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 339058886984329331, guid: c0ed75c12ccb4564ba16116203cc403c, type: 3}
-  m_Color: {r: 0.92751306, g: 0.8996877, b: 0.8718623, a: 1}
+  m_Sprite: {fileID: 6864808681618493361, guid: b044f9f107e7f56409d457f1a06143bb, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -3557,7 +3560,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &564389386
 Transform:
   m_ObjectHideFlags: 0
@@ -3567,8 +3570,8 @@ Transform:
   m_GameObject: {fileID: 564389385}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 27.2, z: 0}
-  m_LocalScale: {x: 8.648648, y: 8.648648, z: 1}
+  m_LocalPosition: {x: 1.3, y: 28.316, z: 0}
+  m_LocalScale: {x: 9.275675, y: 9.275675, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -3582,17 +3585,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 564389385}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 616945809}
+  m_Script: {fileID: 11500000, guid: 35ffabec161f9a34a9573e431b4f707f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   falas:
-  - Meu menino carrega balde desde os seis anos.
+  - Quem chega primeiro leva mais. Quem chega depois reza pra sobrar.
   rostos:
   - {fileID: 1475449554685525463, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
   - {fileID: -6077989358996688629, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
   - {fileID: -4583064200194477209, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
   - {fileID: 7666873085463510605, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
   - {fileID: 8972886153071474817, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
+  alturaIcone: 0
 --- !u!61 &564389388
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3721,8 +3725,8 @@ Transform:
   m_GameObject: {fileID: 570695671}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 20, z: 0}
-  m_LocalScale: {x: 5.818182, y: 5.818182, z: 1}
+  m_LocalPosition: {x: 1.75, y: 20.2665, z: 0}
+  m_LocalScale: {x: 7.0914893, y: 7.0914893, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -3736,17 +3740,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 570695671}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 616945809}
+  m_Script: {fileID: 11500000, guid: 35ffabec161f9a34a9573e431b4f707f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   falas:
-  - "N\xE3o adianta reclamar. J\xE1 reclamamos. Ningu\xE9m vem."
+  - "Guardo at\xE9 a \xE1gua da chuva. Quando chove."
   rostos:
-  - {fileID: 29572648633095387, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 3464464075007401574, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -3504116000285181509, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 2745363600855555391, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -7957944585429719735, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 29572648633095387, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  - {fileID: 3464464075007401574, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  - {fileID: -3504116000285181509, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  - {fileID: 2745363600855555391, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  - {fileID: -7957944585429719735, guid: 90c663f4303323f4fb91a79b449b3a9a, type: 3}
+  alturaIcone: 0
 --- !u!61 &570695674
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3785,7 +3790,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.49, y: 0.55}
+    oldSize: {x: 0.48, y: 0.47}
     newSize: {x: 0.49, y: 0.55}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -3836,8 +3841,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 795480604, guid: 3de9fc3243cf1154fb2bc832df3a6d01, type: 3}
-  m_Color: {r: 0.9006113, g: 0.873593, b: 0.8465746, a: 1}
+  m_Sprite: {fileID: 8588307723576263148, guid: b044f9f107e7f56409d457f1a06143bb, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5208,6 +5213,72 @@ Transform:
   m_Children: []
   m_Father: {fileID: 671518813}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &678764584
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703138072559309730, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_Name
+      value: IconeTeclaE
+      objectReference: {fileID: 0}
+    - target: {fileID: 7703138072559309730, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+--- !u!4 &678764585 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5403071414846325029, guid: 06e30a59d4f7d9a42b6dbe2392db19c6, type: 3}
+  m_PrefabInstance: {fileID: 678764584}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &703450392
 GameObject:
   m_ObjectHideFlags: 0
@@ -5471,7 +5542,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &737008415
 Transform:
   m_ObjectHideFlags: 0
@@ -5481,8 +5552,8 @@ Transform:
   m_GameObject: {fileID: 737008414}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 29.6, z: 0}
-  m_LocalScale: {x: 5.818182, y: 5.818182, z: 1}
+  m_LocalPosition: {x: 1.6, y: 30.883999, z: 0}
+  m_LocalScale: {x: 7.3674417, y: 7.3674417, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -5502,11 +5573,12 @@ MonoBehaviour:
   falas:
   - "Dizem que \xE9 manuten\xE7\xE3o. Manuten\xE7\xE3o que dura anos."
   rostos:
-  - {fileID: 29572648633095387, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 3464464075007401574, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -3504116000285181509, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 2745363600855555391, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -7957944585429719735, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 29572648633095387, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  - {fileID: 3464464075007401574, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  - {fileID: -3504116000285181509, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  - {fileID: 2745363600855555391, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  - {fileID: -7957944585429719735, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  alturaIcone: 0
 --- !u!61 &737008417
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5545,7 +5617,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.49, y: 0.55}
+    oldSize: {x: 0.4, y: 0.43}
     newSize: {x: 0.49, y: 0.55}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -5596,7 +5668,7 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 795480604, guid: 3de9fc3243cf1154fb2bc832df3a6d01, type: 3}
+  m_Sprite: {fileID: -40561018872305132, guid: 97325ddc23f030f42be583fd1a48abc2, type: 3}
   m_Color: {r: 0.91959596, g: 0.8920081, b: 0.8644202, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5635,8 +5707,8 @@ Transform:
   m_GameObject: {fileID: 740609046}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: -3, z: 0}
-  m_LocalScale: {x: 8.648648, y: 8.648648, z: 1}
+  m_LocalPosition: {x: -6.4, y: 12.1335, z: 0}
+  m_LocalScale: {x: 5.9399996, y: 5.9399996, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -5656,11 +5728,12 @@ MonoBehaviour:
   falas:
   - "Quem pode paga pra algu\xE9m buscar. Quem n\xE3o pode, espera."
   rostos:
-  - {fileID: 1475449554685525463, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -6077989358996688629, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -4583064200194477209, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 7666873085463510605, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 8972886153071474817, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
+  - {fileID: 29572648633095387, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  - {fileID: 3464464075007401574, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  - {fileID: -3504116000285181509, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  - {fileID: 2745363600855555391, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  - {fileID: -7957944585429719735, guid: 291c5e6dd07f5834bb12d6ae15813f73, type: 3}
+  alturaIcone: 0
 --- !u!61 &740609049
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5695,17 +5768,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1591}
+  m_Offset: {x: 0, y: -0.23650001}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.2, y: 0.37}
+    oldSize: {x: 0.49, y: 0.55}
     newSize: {x: 0.2, y: 0.37}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.11000001, y: 0.0518}
+  m_Size: {x: 0.26950002, y: 0.077}
   m_EdgeRadius: 0
 --- !u!212 &740609050
 SpriteRenderer:
@@ -5750,8 +5823,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 339058886984329331, guid: c0ed75c12ccb4564ba16116203cc403c, type: 3}
-  m_Color: {r: 0.90335447, g: 0.87625384, b: 0.8491532, a: 1}
+  m_Sprite: {fileID: -1511613706104836352, guid: 95b68e485e51c954aa778465aab3085d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5864,8 +5937,8 @@ Transform:
   m_GameObject: {fileID: 768712766}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 12.8, z: 0}
-  m_LocalScale: {x: 8.648648, y: 8.648648, z: 1}
+  m_LocalPosition: {x: 1.15, y: 11.917, z: 0}
+  m_LocalScale: {x: 5.8799996, y: 5.8799996, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -5885,11 +5958,12 @@ MonoBehaviour:
   falas:
   - "Minha filha est\xE1 doente e eu aqui, esperando \xE1gua pra ferver."
   rostos:
-  - {fileID: 1475449554685525463, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -6077989358996688629, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -4583064200194477209, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 7666873085463510605, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 8972886153071474817, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
+  - {fileID: 29572648633095387, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  - {fileID: 3464464075007401574, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  - {fileID: -3504116000285181509, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  - {fileID: 2745363600855555391, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  - {fileID: -7957944585429719735, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  alturaIcone: 0
 --- !u!61 &768712769
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -5924,17 +5998,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1591}
+  m_Offset: {x: 0, y: -0.23650001}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.2, y: 0.37}
+    oldSize: {x: 0.48, y: 0.55}
     newSize: {x: 0.2, y: 0.37}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.11000001, y: 0.0518}
+  m_Size: {x: 0.26950002, y: 0.077}
   m_EdgeRadius: 0
 --- !u!212 &768712770
 SpriteRenderer:
@@ -5979,8 +6053,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 339058886984329331, guid: c0ed75c12ccb4564ba16116203cc403c, type: 3}
-  m_Color: {r: 0.93482685, g: 0.9067821, b: 0.8787372, a: 1}
+  m_Sprite: {fileID: -22823776674582814, guid: 463ab218ee70c7c44a0d7c6edddf87ab, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -6258,8 +6332,8 @@ Transform:
   m_GameObject: {fileID: 799603156}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 10.4, z: 0}
-  m_LocalScale: {x: 5.818182, y: 5.818182, z: 1}
+  m_LocalPosition: {x: 1.8, y: 9.4005, z: 0}
+  m_LocalScale: {x: 6.66875, y: 6.66875, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -6279,11 +6353,12 @@ MonoBehaviour:
   falas:
   - "O caminh\xE3o vem quando quer. \xC0s vezes passa a semana inteira sem vir."
   rostos:
-  - {fileID: 29572648633095387, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 3464464075007401574, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -3504116000285181509, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 2745363600855555391, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -7957944585429719735, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 29572648633095387, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  - {fileID: 3464464075007401574, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  - {fileID: -3504116000285181509, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  - {fileID: 2745363600855555391, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  - {fileID: -7957944585429719735, guid: 8ab18d3a2b47de04bac84150a4a73763, type: 3}
+  alturaIcone: 0
 --- !u!61 &799603159
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6322,7 +6397,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.49, y: 0.55}
+    oldSize: {x: 0.43, y: 0.48}
     newSize: {x: 0.49, y: 0.55}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -6373,8 +6448,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 795480604, guid: 3de9fc3243cf1154fb2bc832df3a6d01, type: 3}
-  m_Color: {r: 0.8853916, g: 0.85882986, b: 0.8322681, a: 1}
+  m_Sprite: {fileID: 6813853551187061271, guid: 97325ddc23f030f42be583fd1a48abc2, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -8753,8 +8828,8 @@ Transform:
   m_GameObject: {fileID: 1202882124}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5, y: -14, z: 0}
-  m_LocalScale: {x: 5.818182, y: 5.818182, z: 1}
+  m_LocalPosition: {x: 6, y: -13.933001, z: 0}
+  m_LocalScale: {x: 6.880851, y: 6.880851, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -8774,11 +8849,12 @@ MonoBehaviour:
   falas:
   - "Olha o tamanho dessa fila. E ainda \xE9 cedo."
   rostos:
-  - {fileID: 29572648633095387, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 3464464075007401574, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -3504116000285181509, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 2745363600855555391, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -7957944585429719735, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 29572648633095387, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  - {fileID: 3464464075007401574, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  - {fileID: -3504116000285181509, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  - {fileID: 2745363600855555391, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  - {fileID: -7957944585429719735, guid: 1a9dd86c306c77a42b7805ae2806105e, type: 3}
+  alturaIcone: 0
 --- !u!61 &1202882127
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8817,7 +8893,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.49, y: 0.55}
+    oldSize: {x: 0.48, y: 0.47}
     newSize: {x: 0.49, y: 0.55}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -8868,9 +8944,9 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 795480604, guid: 3de9fc3243cf1154fb2bc832df3a6d01, type: 3}
-  m_Color: {r: 0.8866208, g: 0.86002225, b: 0.83342355, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 8588307723576263148, guid: 463ab218ee70c7c44a0d7c6edddf87ab, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 0.49, y: 0.55}
@@ -8942,7 +9018,6 @@ GameObject:
   - component: {fileID: 1245058013}
   - component: {fileID: 1245058012}
   - component: {fileID: 1245058011}
-  - component: {fileID: 1245058010}
   - component: {fileID: 1245058009}
   m_Layer: 0
   m_Name: Marta
@@ -8972,70 +9047,7 @@ MonoBehaviour:
   - {fileID: 4219105360199292614, guid: 1fe7cfc3d048e664e8b3fd7e5d3e1714, type: 3}
   - {fileID: -1125311899049021590, guid: 1fe7cfc3d048e664e8b3fd7e5d3e1714, type: 3}
   - {fileID: 3414595224408832246, guid: 1fe7cfc3d048e664e8b3fd7e5d3e1714, type: 3}
---- !u!114 &1245058010
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1245058008}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8772a75cb0d5b734eaf8b0f92666d7ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  caixaDialogo: {fileID: 0}
-  textoFala: {fileID: 0}
-  rostoImagem: {fileID: 0}
-  textoNome: {fileID: 0}
-  rostos:
-  - {fileID: 8229832217628131720, guid: 1fe7cfc3d048e664e8b3fd7e5d3e1714, type: 3}
-  - {fileID: -2047182590388217902, guid: 1fe7cfc3d048e664e8b3fd7e5d3e1714, type: 3}
-  - {fileID: 4219105360199292614, guid: 1fe7cfc3d048e664e8b3fd7e5d3e1714, type: 3}
-  - {fileID: -1125311899049021590, guid: 1fe7cfc3d048e664e8b3fd7e5d3e1714, type: 3}
-  - {fileID: 3414595224408832246, guid: 1fe7cfc3d048e664e8b3fd7e5d3e1714, type: 3}
-  nomeTulipa: Marta
-  rostosJogador:
-  - {fileID: 2100582690, guid: 60bff770bf696324db38b17a23de0f47, type: 3}
-  - {fileID: -642972993, guid: 60bff770bf696324db38b17a23de0f47, type: 3}
-  - {fileID: -1662922078, guid: 60bff770bf696324db38b17a23de0f47, type: 3}
-  - {fileID: 527800740, guid: 60bff770bf696324db38b17a23de0f47, type: 3}
-  nomeJogador: Xomi
-  falasIniciais:
-  - quem: 0
-    texto: "Licen\xE7a, mo\xE7o! Cortaram a \xE1gua do bairro de novo."
-    daItemDepois: 0
-    iniciaBatalhaDepois: 0
-  - quem: 0
-    texto: "Vou avisar a dona Cida que o caminh\xE3o-pipa t\xE1 chegando!"
-    daItemDepois: 0
-    iniciaBatalhaDepois: 0
-  painelOpcoes: {fileID: 0}
-  botoesOpcao:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  textosOpcao:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  opcoes: []
-  jogadorFalaAOpcao: 1
-  velocidadeTexto: 0.05
-  tempoCadaSprite: 0.25
-  tempoEntreFalas: 1.8
-  audioSource: {fileID: 1245058011}
-  somTeclado: {fileID: 8300000, guid: 31b7be92693c4b74e812f289bb95fc68, type: 3}
-  intervaloSom: 0.08
-  scriptMovimento: {fileID: 0}
-  scriptsExtrasTravar: []
-  larguraOpcao: 800
-  alturaOpcao: 100
-  espacoEntreOpcoes: 12
-  margemDoXomi: 40
-  tamanhoFonteOpcao: 32
-  itemParaDar: {fileID: 0}
-  inventario: {fileID: 0}
+  alturaIcone: 0
 --- !u!82 &1245058011
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9958,8 +9970,8 @@ Transform:
   m_GameObject: {fileID: 1306880763}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7, y: -6, z: 0}
-  m_LocalScale: {x: 5.818182, y: 5.818182, z: 1}
+  m_LocalPosition: {x: 6.2, y: -1.55, z: 0}
+  m_LocalScale: {x: 6, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -9979,11 +9991,12 @@ MonoBehaviour:
   falas:
   - "J\xE1 tive torneira em casa, sabia? Parece outra vida."
   rostos:
-  - {fileID: 29572648633095387, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 3464464075007401574, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -3504116000285181509, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 2745363600855555391, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -7957944585429719735, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 29572648633095387, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  - {fileID: 3464464075007401574, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  - {fileID: -3504116000285181509, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  - {fileID: 2745363600855555391, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  - {fileID: -7957944585429719735, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  alturaIcone: 0
 --- !u!61 &1306880766
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10022,7 +10035,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.49, y: 0.55}
+    oldSize: {x: 0.48, y: 0.55}
     newSize: {x: 0.49, y: 0.55}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -10073,9 +10086,9 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 795480604, guid: 3de9fc3243cf1154fb2bc832df3a6d01, type: 3}
-  m_Color: {r: 0.9030784, g: 0.87598604, b: 0.8488937, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: -22823776674582814, guid: 769d41e0f171841478a9c90b8bf9ae65, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 0.49, y: 0.55}
@@ -12489,6 +12502,92 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1686718669}
   m_CullTransparentMesh: 1
+--- !u!1 &1696103866
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1696103868}
+  - component: {fileID: 1696103867}
+  m_Layer: 0
+  m_Name: Gato_Rua
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &1696103867
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696103866}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: -1928358627
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_Sprite: {fileID: -9104867353663968108, guid: 71354ffcb85219144826cd8e661dcdd0, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.25, y: 0.3}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &1696103868
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696103866}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7, y: 4.5, z: 0}
+  m_LocalScale: {x: 8, y: 8, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1721327098
 GameObject:
   m_ObjectHideFlags: 0
@@ -12673,8 +12772,8 @@ Transform:
   m_GameObject: {fileID: 1735662892}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 22.400002, z: 0}
-  m_LocalScale: {x: 8.648648, y: 8.648648, z: 1}
+  m_LocalPosition: {x: 1.2, y: 22.883, z: 0}
+  m_LocalScale: {x: 6.12, y: 6.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -12694,11 +12793,12 @@ MonoBehaviour:
   falas:
   - "Se acabar antes da minha vez, volto amanh\xE3. \xC9 sempre assim."
   rostos:
-  - {fileID: 1475449554685525463, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -6077989358996688629, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -4583064200194477209, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 7666873085463510605, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 8972886153071474817, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
+  - {fileID: 29572648633095387, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 3464464075007401574, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: -3504116000285181509, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 2745363600855555391, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: -7957944585429719735, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  alturaIcone: 0
 --- !u!61 &1735662895
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12733,17 +12833,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1591}
+  m_Offset: {x: 0, y: -0.23650001}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.2, y: 0.37}
+    oldSize: {x: 0.48, y: 0.55}
     newSize: {x: 0.2, y: 0.37}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.11000001, y: 0.0518}
+  m_Size: {x: 0.26950002, y: 0.077}
   m_EdgeRadius: 0
 --- !u!212 &1735662896
 SpriteRenderer:
@@ -12788,8 +12888,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 339058886984329331, guid: c0ed75c12ccb4564ba16116203cc403c, type: 3}
-  m_Color: {r: 0.9801581, g: 0.9507534, b: 0.92134863, a: 1}
+  m_Sprite: {fileID: -183650018, guid: 3de9fc3243cf1154fb2bc832df3a6d01, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -12977,8 +13077,8 @@ Transform:
   m_GameObject: {fileID: 1779125550}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 15.200001, z: 0}
-  m_LocalScale: {x: 5.818182, y: 5.818182, z: 1}
+  m_LocalPosition: {x: 1.85, y: 14.7835, z: 0}
+  m_LocalScale: {x: 7.597674, y: 7.597674, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -12999,11 +13099,12 @@ MonoBehaviour:
   - "Sempre foi assim por aqui. A gente se acostuma\u2026 mentira, ningu\xE9m se
     acostuma."
   rostos:
-  - {fileID: 29572648633095387, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 3464464075007401574, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -3504116000285181509, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 2745363600855555391, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -7957944585429719735, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 29572648633095387, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  - {fileID: 3464464075007401574, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  - {fileID: -3504116000285181509, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  - {fileID: 2745363600855555391, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  - {fileID: -7957944585429719735, guid: fd4ab679026ac57449ed85b47224e63a, type: 3}
+  alturaIcone: 0
 --- !u!61 &1779125553
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13042,7 +13143,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.49, y: 0.55}
+    oldSize: {x: 0.4, y: 0.43}
     newSize: {x: 0.49, y: 0.55}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -13093,8 +13194,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 795480604, guid: 3de9fc3243cf1154fb2bc832df3a6d01, type: 3}
-  m_Color: {r: 0.988724, g: 0.9590623, b: 0.92940056, a: 1}
+  m_Sprite: {fileID: -40561018872305132, guid: 769d41e0f171841478a9c90b8bf9ae65, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -14043,7 +14144,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1919976600
 Transform:
   m_ObjectHideFlags: 0
@@ -14053,8 +14154,8 @@ Transform:
   m_GameObject: {fileID: 1919976599}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 24.800001, z: 0}
-  m_LocalScale: {x: 5.818182, y: 5.818182, z: 1}
+  m_LocalPosition: {x: 1.7, y: 25.599499, z: 0}
+  m_LocalScale: {x: 7.0812497, y: 7.0812497, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -14075,11 +14176,12 @@ MonoBehaviour:
   - "Voc\xEA n\xE3o \xE9 daqui, n\xE9? D\xE1 pra ver. Quem \xE9 daqui j\xE1 nem olha
     mais pra essa fila."
   rostos:
-  - {fileID: 29572648633095387, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 3464464075007401574, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -3504116000285181509, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: 2745363600855555391, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
-  - {fileID: -7957944585429719735, guid: a3c1b2d612ca08f4c998c6ef37fcd575, type: 3}
+  - {fileID: 29572648633095387, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  - {fileID: 3464464075007401574, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  - {fileID: -3504116000285181509, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  - {fileID: 2745363600855555391, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  - {fileID: -7957944585429719735, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  alturaIcone: 0
 --- !u!61 &1919976602
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -14118,7 +14220,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.49, y: 0.55}
+    oldSize: {x: 0.43, y: 0.48}
     newSize: {x: 0.49, y: 0.55}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -14169,7 +14271,7 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 795480604, guid: 3de9fc3243cf1154fb2bc832df3a6d01, type: 3}
+  m_Sprite: {fileID: 6813853551187061271, guid: 0a566aa1456a1804d9bc811542ff7fd6, type: 3}
   m_Color: {r: 0.99528474, g: 0.9654262, b: 0.9355677, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -14655,6 +14757,92 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1978687496}
   m_CullTransparentMesh: 1
+--- !u!1 &1980607683
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1980607685}
+  - component: {fileID: 1980607684}
+  m_Layer: 0
+  m_Name: Cachorro_Rua
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &1980607684
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980607683}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: -1928358627
+  m_SortingLayer: 1
+  m_SortingOrder: 0
+  m_Sprite: {fileID: -1478632703, guid: ea4eb4db6f6cadc4481d7c78c3f84a9d, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.41, y: 0.29}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &1980607685
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980607683}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6, y: -23, z: 0}
+  m_LocalScale: {x: 8, y: 8, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2002854806
 GameObject:
   m_ObjectHideFlags: 0
@@ -15118,8 +15306,8 @@ Transform:
   m_GameObject: {fileID: 2053391239}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.3, y: 8, z: 0}
-  m_LocalScale: {x: 8.648648, y: 8.648648, z: 1}
+  m_LocalPosition: {x: 1.4, y: 6.584, z: 0}
+  m_LocalScale: {x: 5.7599998, y: 5.7599998, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 971657965}
@@ -15139,11 +15327,12 @@ MonoBehaviour:
   falas:
   - "Todo dia \xE9 assim, filho. Chego antes do sol e ainda pego fila."
   rostos:
-  - {fileID: 1475449554685525463, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -6077989358996688629, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: -4583064200194477209, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 7666873085463510605, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
-  - {fileID: 8972886153071474817, guid: 9a950c7f562dc5d40b4a706b2bdedbdc, type: 3}
+  - {fileID: 29572648633095387, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  - {fileID: 3464464075007401574, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  - {fileID: -3504116000285181509, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  - {fileID: 2745363600855555391, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  - {fileID: -7957944585429719735, guid: 749193334eb6fff4fb14598ad1eb86b6, type: 3}
+  alturaIcone: 0
 --- !u!61 &2053391242
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -15178,17 +15367,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1591}
+  m_Offset: {x: 0, y: -0.23650001}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.2, y: 0.37}
+    oldSize: {x: 0.49, y: 0.55}
     newSize: {x: 0.2, y: 0.37}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.11000001, y: 0.0518}
+  m_Size: {x: 0.26950002, y: 0.077}
   m_EdgeRadius: 0
 --- !u!212 &2053391243
 SpriteRenderer:
@@ -15233,8 +15422,8 @@ SpriteRenderer:
   m_SortingLayerID: -1928358627
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 339058886984329331, guid: c0ed75c12ccb4564ba16116203cc403c, type: 3}
-  m_Color: {r: 0.9367506, g: 0.9086481, b: 0.88054556, a: 1}
+  m_Sprite: {fileID: -1511613706104836352, guid: 0a566aa1456a1804d9bc811542ff7fd6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -16153,3 +16342,6 @@ SceneRoots:
   - {fileID: 971657965}
   - {fileID: 513988983}
   - {fileID: 190599848}
+  - {fileID: 1696103868}
+  - {fileID: 1980607685}
+  - {fileID: 678764584}
