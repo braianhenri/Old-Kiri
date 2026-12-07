@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Moradora (Clara) no topo direito do mapa da cena02. Aperte E perto dela para conversar.
@@ -17,15 +18,33 @@ public class NpcBandAid : MonoBehaviour
     public Item itemBandAid;
 
     [Header("Interacao")]
-    public string nome = "Clara";
+    public string nome = "Alana";
+
+    [Header("Rosto na caixa de conversa (sprites da Alana falando)")]
+    public Sprite[] rostos;
+    [Tooltip("Segundos de cada quadro do rosto enquanto ela fala")]
+    public float tempoCadaSprite = 0.25f;
     public float distanciaInteracao = 3.2f;
     public KeyCode teclaInteracao = KeyCode.E;
     [Tooltip("Icone \"E\" que aparece quando o jogador esta perto (pode ficar vazio)")]
     public GameObject iconeInteracao;
+    [Tooltip("Altura do icone acima da moradora (quando o icone e o prefab IconeTeclaE)")]
+    public float alturaIcone = 2.6f;
     [Tooltip("Segundos por letra")]
     public float velocidadeTexto = 0.03f;
+    [Tooltip("Pausa (segundos) antes de avancar sozinho, igual aos outros dialogos")]
+    public float tempoEntreFalas = 1.5f;
 
     private const string ChaveEntrega = "npc/clara/bandaid";
+
+    /// <summary>true enquanto a conversa esta aberta (o papel da lista nao pode abrir junto).</summary>
+    public static bool EmConversa { get; private set; }
+
+    /// <summary>Distancia do Xomi ate a moradora quando ela pode conversar agora; senao infinito. Usado para decidir quem responde ao E.</summary>
+    public static float DistanciaXomi = float.MaxValue;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Resetar() { EmConversa = false; DistanciaXomi = float.MaxValue; }
 
     private bool conversando;
     private int escolha;
@@ -33,24 +52,48 @@ public class NpcBandAid : MonoBehaviour
     private TextMeshProUGUI textoNome;
     private TextMeshProUGUI textoFala;
     private TextMeshProUGUI dica;
+    private Image rostoImagem;
     private readonly List<MonoBehaviour> desligados = new List<MonoBehaviour>();
 
-    private void Update()
+private void Update()
     {
-        if (conversando) return;
+        if (conversando)
+        {
+            DistanciaXomi = float.MaxValue;
+            return;
+        }
 
         Transform xomi = CutsceneUtil.AcharXomi();
+        float dist = xomi != null ? Vector2.Distance(xomi.position, transform.position) : float.MaxValue;
         bool perto = xomi != null
             && Time.timeScale > 0f
             && !BatalhaRato.EmBatalha
             && MovimentoLiberado(xomi)
             && !BuscaSacoLixo.UsandoTeclaE
-            && Vector2.Distance(xomi.position, transform.position) <= distanciaInteracao;
+            && !PapelLista.Lendo
+            && dist <= distanciaInteracao
+            && dist < PapelLista.DistanciaXomi; // se o papel esta mais perto, o E e dele
 
-        if (iconeInteracao != null && iconeInteracao.activeSelf != perto)
-            iconeInteracao.SetActive(perto);
+        DistanciaXomi = perto ? dist : float.MaxValue;
+        AtualizarIcone(perto);
 
         if (perto && Input.GetKeyDown(teclaInteracao)) StartCoroutine(Conversa());
+    }
+
+    private void AtualizarIcone(bool mostrar)
+    {
+        if (iconeInteracao == null) return;
+
+        IconeTeclaE icone = iconeInteracao.GetComponent<IconeTeclaE>();
+        if (icone != null)
+        {
+            if (mostrar) icone.Mostrar(transform, alturaIcone);
+            else icone.Esconder();
+        }
+        else if (iconeInteracao.activeSelf != mostrar)
+        {
+            iconeInteracao.SetActive(mostrar);
+        }
     }
 
     private void OnDisable()
@@ -84,7 +127,9 @@ public class NpcBandAid : MonoBehaviour
     private IEnumerator Conversa()
     {
         conversando = true;
-        if (iconeInteracao != null) iconeInteracao.SetActive(false);
+        EmConversa = true;
+        DistanciaXomi = float.MaxValue;
+        AtualizarIcone(false);
         CutsceneUtil.TravarXomi(true);
         TravarOutros(true);
         MontarUI();
@@ -105,10 +150,14 @@ public class NpcBandAid : MonoBehaviour
 
     private IEnumerator Roteiro()
     {
+        // fala extra: só se o Xomi leu a lista no chão (aparece primeiro)
         if (PapelLista.JaLido)
             yield return StartCoroutine(Fala(nome, "Vi você lendo aquela lista no chão. É lá de casa... fui eu que joguei fora."));
-        else
-            yield return StartCoroutine(Fala(nome, "Ei, você aí. Tá com cara de quem não dorme faz dias."));
+
+        // fala normal (sempre aparece, antes das opções de resposta)
+        yield return StartCoroutine(Fala(nome, "Ei, você aí. Tá com cara de quem não dorme faz dias."));
+
+
 
         yield return StartCoroutine(Escolher(
             "Tô bem. Só passando.",
@@ -178,7 +227,11 @@ public class NpcBandAid : MonoBehaviour
         if (inv.AdicionarItem(itemBandAid))
         {
             EstadoXomi.MarcarColetado(ChaveEntrega);
-            yield return StartCoroutine(Fala("", "Xomi recebeu: Band-aid."));
+            // popup do item recebido (igual ao refri); canvas proprio porque o da conversa e destruido ao encerrar
+            Canvas canvasAviso = UIRapida.CriarCanvas("AvisoItem (" + nome + ")", 4100);
+            Destroy(canvasAviso.gameObject, 3.5f);
+            TMP_FontAsset fonteAviso = textoFala != null ? textoFala.font : null;
+            PopupItemRecebido.Mostrar(itemBandAid.SpriteItem, 1, canvasAviso, fonteAviso);
         }
         else
         {
@@ -194,19 +247,38 @@ public class NpcBandAid : MonoBehaviour
 
         RectTransform caixa = UIRapida.Caixa(canvas.transform, "CaixaFala", new Vector2(0.10f, 0.04f), new Vector2(0.90f, 0.30f));
 
-        textoNome = UIRapida.Texto(caixa, "Nome", "", 46f, TextAlignmentOptions.MidlineLeft, new Color(1f, 0.9f, 0.45f, 1f), new Vector2(0.02f, 0.78f), new Vector2(0.5f, 0.98f));
+        GameObject goRosto = new GameObject("Rosto", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        goRosto.transform.SetParent(caixa, false);
+        rostoImagem = goRosto.GetComponent<Image>();
+        rostoImagem.preserveAspect = true;
+        rostoImagem.raycastTarget = false;
+        rostoImagem.enabled = false;
+        UIRapida.Esticar(rostoImagem.rectTransform, new Vector2(0.015f, 0.06f), new Vector2(0.165f, 0.94f));
+
+        textoNome = UIRapida.Texto(caixa, "Nome", "", 46f, TextAlignmentOptions.MidlineLeft, new Color(1f, 0.9f, 0.45f, 1f), new Vector2(0.19f, 0.78f), new Vector2(0.6f, 0.98f));
         textoNome.fontStyle = FontStyles.Bold;
 
-        textoFala = UIRapida.Texto(caixa, "Fala", "", 42f, TextAlignmentOptions.TopLeft, Color.white, new Vector2(0.02f, 0.12f), new Vector2(0.98f, 0.78f));
+        textoFala = UIRapida.Texto(caixa, "Fala", "", 42f, TextAlignmentOptions.TopLeft, Color.white, new Vector2(0.19f, 0.12f), new Vector2(0.98f, 0.78f));
         textoFala.textWrappingMode = TextWrappingModes.Normal;
 
         dica = UIRapida.Texto(caixa, "Dica", "E / Enter", 30f, TextAlignmentOptions.MidlineRight, new Color(0.82f, 0.62f, 1f, 1f), new Vector2(0.7f, 0f), new Vector2(0.98f, 0.14f));
         dica.gameObject.SetActive(false);
     }
 
+    private const float VelocidadeTexto = 0.05f;
+
     private IEnumerator Fala(string quem, string texto)
     {
         textoNome.text = quem;
+
+        bool mostrarRosto = rostoImagem != null && quem == nome && rostos != null && rostos.Length > 0;
+        if (rostoImagem != null)
+        {
+            rostoImagem.enabled = mostrarRosto;
+            if (mostrarRosto) rostoImagem.sprite = rostos[0];
+        }
+        float tempoRosto = 0f;
+        int quadroRosto = 0;
         textoFala.text = texto;
         textoFala.maxVisibleCharacters = 0;
         dica.gameObject.SetActive(false);
@@ -215,6 +287,7 @@ public class NpcBandAid : MonoBehaviour
         int total = textoFala.textInfo.characterCount;
         int visiveis = 0;
         float acumulado = 0f;
+        float vel = VelocidadeTexto; // mesma velocidade dos outros dialogos
 
         while (visiveis < total)
         {
@@ -225,21 +298,41 @@ public class NpcBandAid : MonoBehaviour
             else
             {
                 acumulado += Time.unscaledDeltaTime;
-                while (acumulado >= velocidadeTexto && visiveis < total)
+                while (acumulado >= vel && visiveis < total)
                 {
-                    acumulado -= velocidadeTexto;
+                    acumulado -= vel;
                     visiveis++;
                 }
             }
             textoFala.maxVisibleCharacters = visiveis;
+
+            if (mostrarRosto && rostos.Length > 1 && visiveis < total)
+            {
+                tempoRosto += Time.unscaledDeltaTime;
+                if (tempoRosto >= tempoCadaSprite)
+                {
+                    tempoRosto = 0f;
+                    quadroRosto = (quadroRosto + 1) % rostos.Length;
+                    rostoImagem.sprite = rostos[quadroRosto];
+                }
+            }
+
             yield return null;
         }
 
         textoFala.maxVisibleCharacters = total;
-        dica.gameObject.SetActive(true);
-
+        if (mostrarRosto) rostoImagem.sprite = rostos[0]; // para de "falar" quando o texto termina
         yield return null; // a tecla que pulou a digitacao nao pode pular a fala tambem
-        while (!QuerAvancar()) yield return null;
+
+        // igual aos outros dialogos: pausa curta e segue sozinho (E/Enter/Espaco pula a pausa)
+        float espera = 0f;
+        while (espera < tempoEntreFalas)
+        {
+            espera += Time.unscaledDeltaTime;
+            if (espera > 0.3f && QuerAvancar()) break;
+            yield return null;
+        }
+
 
         dica.gameObject.SetActive(false);
     }
@@ -264,6 +357,7 @@ public class NpcBandAid : MonoBehaviour
     private void Encerrar()
     {
         conversando = false;
+        EmConversa = false;
         if (canvas != null) Destroy(canvas.gameObject);
         canvas = null;
         TravarOutros(false);

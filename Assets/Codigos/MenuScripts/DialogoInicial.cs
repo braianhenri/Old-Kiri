@@ -67,6 +67,11 @@ public class DialogoInicial : MonoBehaviour
         // Deixa a caixa de dialogo escondida
         caixaDialogo.SetActive(false);
 
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; TextoFalasIniciais = ui.fala; RostoXomiDialogando1 = ui.rosto;
+        RostoXomiDialogando1.enabled = rosto1 != null;
+
         // Entrando por um save (ou voltando a esta cena): as falas iniciais ja foram vistas
         if (EstadoXomi.IntroInicialVista) return;
 
@@ -81,6 +86,8 @@ public class DialogoInicial : MonoBehaviour
     {
         // Espera o tempo do Fade
         yield return new WaitForSeconds(tempoAntesDoDialogo);
+
+        UIRapida.DefinirNome("Xomi");
 
         // Mostra a caixa de dialogo
         caixaDialogo.SetActive(true);

@@ -61,6 +61,10 @@ public static class EstadoXomi
     // Entrando por um save elas nao devem voltar.
     public static bool IntroInicialVista;
 
+    // Como terminou a luta com o Taison: 0 = nao lutou, 1 = venceu, 2 = perdeu, 3 = fugiu.
+    // O senhorio e o final da cena04 comentam isso.
+    public static int LutaTaison;
+
     private static bool temAtributos;
     private static int vida;
     private static int forca;
@@ -94,6 +98,7 @@ public static class EstadoXomi
         DicaInventarioMostrada = false;
         VoltarAoSenhorio = false;
         IntroInicialVista = false;
+        LutaTaison = 0;
         temAtributos = false;
     }
 

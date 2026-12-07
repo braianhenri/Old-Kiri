@@ -90,6 +90,72 @@ public static class UIRapida
         }
         return fonteCache;
     }
+
+    // ===== Caixa de fala padrao =====
+    // Layout unico de todos os dialogos (o mesmo da conversa da Alana): caixa roxa embaixo com rosto,
+    // nome amarelo e texto, e caixa de opcoes em cima. Montada por codigo uma vez por cena e reaproveitada.
+    public class CaixaDeFala
+    {
+        public Canvas canvas;
+        public GameObject caixa;   // borda + miolo (e o que os dialogos ligam e desligam)
+        public TMP_Text nome;
+        public TMP_Text fala;
+        public Image rosto;
+    }
+
+    private static CaixaDeFala caixaPadrao;
+
+    public static CaixaDeFala CaixaPadrao()
+    {
+        if (caixaPadrao != null && caixaPadrao.caixa != null) return caixaPadrao;
+
+        Canvas canvas = CriarCanvas("Dialogo (caixa padrao)", 4000);
+        RectTransform miolo = Caixa(canvas.transform, "CaixaFala", new Vector2(0.10f, 0.04f), new Vector2(0.90f, 0.30f));
+
+        GameObject goRosto = new GameObject("Rosto", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        goRosto.transform.SetParent(miolo, false);
+        Image rosto = goRosto.GetComponent<Image>();
+        rosto.preserveAspect = true;
+        rosto.raycastTarget = false;
+        rosto.enabled = false;
+        Esticar(rosto.rectTransform, new Vector2(0.015f, 0.06f), new Vector2(0.165f, 0.94f));
+
+        TextMeshProUGUI nome = Texto(miolo, "Nome", "", 46f, TextAlignmentOptions.MidlineLeft, new Color(1f, 0.9f, 0.45f, 1f), new Vector2(0.19f, 0.78f), new Vector2(0.6f, 0.98f));
+        nome.fontStyle = FontStyles.Bold;
+
+        TextMeshProUGUI fala = Texto(miolo, "Fala", "", 42f, TextAlignmentOptions.TopLeft, Color.white, new Vector2(0.19f, 0.12f), new Vector2(0.98f, 0.78f));
+        fala.textWrappingMode = TextWrappingModes.Normal;
+
+        caixaPadrao = new CaixaDeFala { canvas = canvas, caixa = miolo.parent.gameObject, nome = nome, fala = fala, rosto = rosto };
+        caixaPadrao.caixa.SetActive(false);
+        return caixaPadrao;
+    }
+
+    // Troca o nome mostrado na caixa de fala padrao (use "" para esconder o nome)
+    public static void DefinirNome(string nome)
+    {
+        CaixaDeFala c = CaixaPadrao();
+        if (c.nome != null) c.nome.text = nome ?? "";
+    }
+
+    // Caixa das opcoes (em cima, a direita da caixa de fala). Devolve a caixa inteira (destrua depois de escolher)
+    // e a area interna, onde entra o MenuRapido. A largura cresce para caber a opcao mais longa.
+    public static GameObject CaixaOpcoes(string[] textos, out RectTransform area)
+    {
+        CaixaDeFala c = CaixaPadrao();
+        int n = Mathf.Max(1, textos.Length);
+        int maior = 0;
+        for (int i = 0; i < textos.Length; i++)
+            if (textos[i] != null && textos[i].Length > maior) maior = textos[i].Length;
+
+        float largura = Mathf.Clamp(maior * 0.0105f + 0.07f, 0.40f, 0.80f);
+        float altura = 0.075f * n + 0.03f;
+        RectTransform miolo = Caixa(c.canvas.transform, "CaixaOpcoes", new Vector2(0.90f - largura, 0.31f), new Vector2(0.90f, 0.31f + altura));
+        area = Painel(miolo, "AreaOpcoes", new Color(0f, 0f, 0f, 0f), Vector2.zero, Vector2.one);
+        area.offsetMin = new Vector2(10f, 10f);
+        area.offsetMax = new Vector2(-10f, -10f);
+        return miolo.parent.gameObject;
+    }
 }
 
 // Lista de opcoes por teclado (setas + Enter/Espaco; Esc/Backspace volta) e por mouse.

@@ -4,14 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// Morador/NPC que fala quando o Xomi aperta E perto dele. So fala, sem escolhas.
-public class MoradorFala : MonoBehaviour
-{
-    [TextArea(2, 4)] public string[] falas;
-    [Tooltip("Rosto mostrado na caixa de dialogo (sprites da animacao de fala)")]
-    public Sprite[] rostos;
-}
-
 // Cena04: o Xomi explora o bairro livremente, conversa com os moradores (E) e ve a realidade da fila do caminhao-pipa.
 // Depois de ouvir moradores suficientes e chegar perto do caminhao, o jogo acaba (creditos).
 public class Cena04Final : MonoBehaviour
@@ -52,12 +44,33 @@ public class Cena04Final : MonoBehaviour
     TMP_Text hud;
     TMP_Text dica;
 
+    [Header("Icone da tecla E")]
+    [Tooltip("Objeto com o sprite da tecla E (o mesmo icone da cena do Taison). Aparece acima do morador mais proximo.")]
+    public Transform iconeE;
+
     IEnumerator Start()
     {
+        // Sem icone ligado na cena: usa o prefab Assets/Resources/IconeTeclaE (o mesmo E da cena do Taison)
+        if (iconeE == null)
+        {
+            GameObject prefabIcone = Resources.Load<GameObject>("IconeTeclaE");
+            if (prefabIcone != null)
+            {
+                GameObject inst = Instantiate(prefabIcone);
+                inst.name = "IconeTeclaE";
+                inst.SetActive(false);
+                iconeE = inst.transform;
+            }
+        }
+
         if (caixaDialogo != null) caixaDialogo.SetActive(false);
         moradores = FindObjectsByType<MoradorFala>(FindObjectsSortMode.None);
         CriarHud();
         AtualizarHud();
+
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; textoFala = ui.fala; rostoImagem = ui.rosto;
 
         TelaFade fade = TelaFade.Criar(1f);
         ocupado = true;
@@ -70,7 +83,7 @@ public class Cena04Final : MonoBehaviour
 
     void Update()
     {
-        if (ocupado) { if (dica != null) dica.gameObject.SetActive(false); return; }
+        if (ocupado) { MostrarIcone(null); return; }
         if (xomi == null) xomi = CutsceneUtil.AcharXomi();
         if (xomi == null) return;
 
@@ -92,7 +105,7 @@ public class Cena04Final : MonoBehaviour
             if (d < melhor) { melhor = d; proximo = m; }
         }
 
-        if (dica != null) dica.gameObject.SetActive(proximo != null);
+        MostrarIcone(proximo);
 
         if (proximo != null && Input.GetKeyDown(teclaInteracao))
             StartCoroutine(Conversar(proximo));
@@ -104,6 +117,7 @@ public class Cena04Final : MonoBehaviour
         CutsceneUtil.TravarXomi(true);
 
         caixaDialogo.SetActive(true);
+        UIRapida.DefinirNome("");
         foreach (string f in m.falas) yield return StartCoroutine(Falar(f, m.rostos));
         caixaDialogo.SetActive(false);
 
@@ -123,7 +137,10 @@ public class Cena04Final : MonoBehaviour
         if (falasFinais != null && falasFinais.Length > 0)
         {
             caixaDialogo.SetActive(true);
-            foreach (string f in falasFinais) yield return StartCoroutine(Falar(f, rostosJogador));
+            UIRapida.DefinirNome("Xomi");
+            List<string> linhasFinais = new List<string>(falasFinais);
+            if (EstadoXomi.LutaTaison == 1) linhasFinais.Add("E eu ainda bati em um deles…");
+            foreach (string f in linhasFinais) yield return StartCoroutine(Falar(f, rostosJogador));
             caixaDialogo.SetActive(false);
         }
 
@@ -208,5 +225,45 @@ public class Cena04Final : MonoBehaviour
             hud.text = "Vá até o caminhão-pipa.";
         else
             hud.text = "Explore o bairro e fale com os moradores (" + ouvidos.Count + "/" + conversasParaFim + ")";
+    }
+
+    // Icone da tecla E (prefab IconeTeclaE, o mesmo sprite da cena do Taison) acima do morador mais proximo.
+    void MostrarIcone(MoradorFala alvo)
+    {
+        bool mostrar = alvo != null && !ocupado;
+
+        if (iconeE == null)
+        {
+            // plano B: sem o sprite configurado, usa o texto
+            if (dica != null) dica.gameObject.SetActive(mostrar);
+            return;
+        }
+
+        if (dica != null && dica.gameObject.activeSelf) dica.gameObject.SetActive(false);
+
+        float topo = 2.5f;
+        if (alvo != null)
+        {
+            if (alvo.alturaIcone > 0f) topo = alvo.alturaIcone;
+            else
+            {
+                SpriteRenderer sr = alvo.GetComponent<SpriteRenderer>();
+                if (sr != null) topo = sr.bounds.max.y - alvo.transform.position.y + 0.8f;
+            }
+        }
+
+        IconeTeclaE icone = iconeE.GetComponent<IconeTeclaE>();
+        if (icone != null)
+        {
+            if (mostrar) icone.Mostrar(alvo.transform, topo);
+            else icone.Esconder();
+            return;
+        }
+
+        // icone simples (sem o script IconeTeclaE): so liga/desliga e balanca
+        if (iconeE.gameObject.activeSelf != mostrar) iconeE.gameObject.SetActive(mostrar);
+        if (!mostrar) return;
+        Vector3 p = alvo.transform.position;
+        iconeE.position = new Vector3(p.x, p.y + topo + Mathf.Sin(Time.time * 4f) * 0.12f, p.z);
     }
 }

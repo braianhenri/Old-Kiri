@@ -49,6 +49,7 @@ public class DadosSave
     public bool voltarSenhorio;
     public int versao;
     public bool introVista;
+    public int lutaTaison;
 
     public string data;
 }
@@ -162,6 +163,7 @@ public static class SistemaSaves
         EstadoXomi.VoltarAoSenhorio = d.voltarSenhorio;
         // saves antigos (versao 0) com posicao gravada ja passaram da intro
         EstadoXomi.IntroInicialVista = d.introVista || (d.versao == 0 && d.temPosicao);
+        EstadoXomi.LutaTaison = d.lutaTaison;
 
         if (d.temAtributos) EstadoXomi.DefinirAtributos(d.attVida, d.attForca, d.attDefesa, d.attSorte);
     }
@@ -257,6 +259,7 @@ public static class SistemaSaves
         d.voltarSenhorio = EstadoXomi.VoltarAoSenhorio;
         d.versao = 1;
         d.introVista = EstadoXomi.IntroInicialVista;
+        d.lutaTaison = EstadoXomi.LutaTaison;
         d.data = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
         return d;
     }

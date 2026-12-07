@@ -13,14 +13,26 @@ public class PapelLista : MonoBehaviour
     /// <summary>true depois que o Xomi leu o papel (a moradora do band-aid reage a isso).</summary>
     public static bool JaLido { get; private set; }
 
+    /// <summary>true enquanto o papel esta aberto (a conversa da Alana nao pode comecar junto).</summary>
+    public static bool Lendo { get; private set; }
+
+    /// <summary>Distancia do Xomi ate o papel quando ele pode ser lido agora; senao infinito. Usado para decidir quem responde ao E.</summary>
+    public static float DistanciaXomi = float.MaxValue;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Resetar() { JaLido = false; }
+    private static void Resetar() { JaLido = false; Lendo = false; DistanciaXomi = float.MaxValue; }
 
     [Header("Interacao")]
     public float distanciaInteracao = 2.6f;
     public KeyCode teclaInteracao = KeyCode.E;
     [Tooltip("Icone \"E\" que aparece quando o jogador esta perto (pode ficar vazio)")]
     public GameObject iconeInteracao;
+    [Tooltip("Altura do icone acima do papel (quando o icone e o prefab IconeTeclaE)")]
+    public float alturaIcone = 1.8f;
+
+    [Header("Arte da lista")]
+    [Tooltip("Sprite pronto da lista (Lista de Compras em Pixel Art). Se vazio, o papel e desenhado por codigo com o texto abaixo.")]
+    public Sprite spriteLista;
 
     [Header("Texto do papel")]
     public string titulo = "Lista do mês";
@@ -43,22 +55,26 @@ public class PapelLista : MonoBehaviour
     private RectTransform folha;
     private CanvasGroup grupo;
 
-    private void Update()
+private void Update()
     {
         if (lendo)
         {
+            DistanciaXomi = float.MaxValue;
             if (podeFechar && QuerFechar()) StartCoroutine(Fechar());
             return;
         }
 
         Transform xomi = CutsceneUtil.AcharXomi();
+        float dist = xomi != null ? Vector2.Distance(xomi.position, transform.position) : float.MaxValue;
         bool perto = xomi != null
             && MovimentoLiberado(xomi)
             && !BuscaSacoLixo.UsandoTeclaE
-            && Vector2.Distance(xomi.position, transform.position) <= distanciaInteracao;
+            && !NpcBandAid.EmConversa
+            && dist <= distanciaInteracao
+            && dist <= NpcBandAid.DistanciaXomi; // se a Alana esta mais perto, o E e dela
 
-        if (iconeInteracao != null && iconeInteracao.activeSelf != perto)
-            iconeInteracao.SetActive(perto);
+        DistanciaXomi = perto ? dist : float.MaxValue;
+        AtualizarIcone(perto);
 
         if (perto && Input.GetKeyDown(teclaInteracao)) StartCoroutine(Abrir());
     }
@@ -66,6 +82,22 @@ public class PapelLista : MonoBehaviour
     private void OnDisable()
     {
         if (lendo) Encerrar();
+    }
+
+    private void AtualizarIcone(bool mostrar)
+    {
+        if (iconeInteracao == null) return;
+
+        IconeTeclaE icone = iconeInteracao.GetComponent<IconeTeclaE>();
+        if (icone != null)
+        {
+            if (mostrar) icone.Mostrar(transform, alturaIcone);
+            else icone.Esconder();
+        }
+        else if (iconeInteracao.activeSelf != mostrar)
+        {
+            iconeInteracao.SetActive(mostrar);
+        }
     }
 
     private static bool QuerFechar()
@@ -92,9 +124,11 @@ public class PapelLista : MonoBehaviour
     private IEnumerator Abrir()
     {
         lendo = true;
+        Lendo = true;
+        DistanciaXomi = float.MaxValue;
         podeFechar = false;
         JaLido = true;
-        if (iconeInteracao != null) iconeInteracao.SetActive(false);
+        AtualizarIcone(false);
         CutsceneUtil.TravarXomi(true);
 
         Montar();
@@ -134,6 +168,7 @@ public class PapelLista : MonoBehaviour
     private void Encerrar()
     {
         lendo = false;
+        Lendo = false;
         podeFechar = false;
         if (painel != null) Destroy(painel);
         painel = null;
@@ -149,6 +184,26 @@ public class PapelLista : MonoBehaviour
 
         // fundo escuro (segura cliques)
         UIRapida.Painel(painel.transform, "Fundo", new Color(0.03f, 0.02f, 0.07f, 0.85f), Vector2.zero, Vector2.one, true);
+
+        // arte pronta da lista (se tiver sprite configurado, usa ela no lugar do papel desenhado por codigo)
+        if (spriteLista != null)
+        {
+            GameObject go = new GameObject("Folha", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(painel.transform, false);
+            folha = go.GetComponent<RectTransform>();
+            folha.anchorMin = new Vector2(0.18f, 0.05f);
+            folha.anchorMax = new Vector2(0.82f, 0.95f);
+            folha.offsetMin = Vector2.zero;
+            folha.offsetMax = Vector2.zero;
+            Image img = go.GetComponent<Image>();
+            img.sprite = spriteLista;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+
+            TextMeshProUGUI dicaArte = UIRapida.Texto(painel.transform, "Dica", "E para fechar", 34f, TextAlignmentOptions.Center, new Color(0.82f, 0.62f, 1f, 1f), new Vector2(0.3f, 0f), new Vector2(0.7f, 0.065f));
+            dicaArte.raycastTarget = false;
+            return;
+        }
 
         // folha de papel levemente torta
         RectTransform borda = UIRapida.Painel(painel.transform, "Folha", new Color(0.38f, 0.33f, 0.27f, 1f), new Vector2(0.29f, 0.07f), new Vector2(0.71f, 0.93f));

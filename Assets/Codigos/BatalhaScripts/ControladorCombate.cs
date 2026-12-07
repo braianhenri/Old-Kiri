@@ -84,6 +84,7 @@ public class ControladorCombate : MonoBehaviour
     private bool desvioFeito;
     private bool bonusContraAtaque;
     private TipoRegiao selecionada = TipoRegiao.Tronco;
+    private TextMeshProUGUI[] textosMenu;
     private int frameDeEntrada;
     private Vector3 ultimoMouse;
     private float vidaInimigoExibida = 1f;
@@ -208,6 +209,13 @@ private void Tocar(SomBatalha.Evento evento)
             }
         }
 
+        // menu principal (Atacar / Items / Conversar / Fugir): mouse seleciona e clica
+        if (fase == Fase.Menu && navegacao.entradaAtiva)
+        {
+            MouseNoMenu();
+            return;
+        }
+
         // lista de itens do inventario
         if (fase == Fase.EscolhendoItem)
         {
@@ -248,6 +256,36 @@ private void Tocar(SomBatalha.Evento evento)
                 ConfirmarRegiao();
             }
         }
+    }
+
+    // passar o mouse sobre uma opcao do menu seleciona, clicar confirma (o Navegacao so le o teclado)
+    private void MouseNoMenu()
+    {
+        if (textosMenu == null)
+        {
+            System.Reflection.FieldInfo campo = typeof(Navegacao).GetField("textoOpcoes", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            if (campo != null) textosMenu = campo.GetValue(navegacao) as TextMeshProUGUI[];
+            if (textosMenu == null) return;
+        }
+
+        bool moveu = Input.mousePosition != ultimoMouse;
+        bool clicou = Input.GetMouseButtonDown(0);
+        if (!moveu && !clicou) return;
+        ultimoMouse = Input.mousePosition;
+
+        int sob = -1;
+        for (int i = 0; i < textosMenu.Length; i++)
+        {
+            TextMeshProUGUI t = textosMenu[i];
+            if (t == null || !t.gameObject.activeInHierarchy) continue;
+            Canvas c = t.canvas;
+            Camera cam = (c != null && c.renderMode != RenderMode.ScreenSpaceOverlay) ? c.worldCamera : null;
+            if (RectTransformUtility.RectangleContainsScreenPoint(t.rectTransform, Input.mousePosition, cam)) { sob = i; break; }
+        }
+        if (sob < 0) return;
+
+        if (sob != navegacao.ObterIndiceSelecionado()) navegacao.DefinirSelecionada(sob);
+        if (clicou) AoConfirmarOpcao(sob);
     }
 
     // ================= turno do jogador =================
