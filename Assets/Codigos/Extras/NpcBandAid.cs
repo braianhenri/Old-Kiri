@@ -32,8 +32,19 @@ public class NpcBandAid : MonoBehaviour
     public float alturaIcone = 2.6f;
     [Tooltip("Segundos por letra")]
     public float velocidadeTexto = 0.03f;
+    [Tooltip("Pausa (segundos) antes de avancar sozinho, igual aos outros dialogos")]
+    public float tempoEntreFalas = 1.5f;
 
     private const string ChaveEntrega = "npc/clara/bandaid";
+
+    /// <summary>true enquanto a conversa esta aberta (o papel da lista nao pode abrir junto).</summary>
+    public static bool EmConversa { get; private set; }
+
+    /// <summary>Distancia do Xomi ate a moradora quando ela pode conversar agora; senao infinito. Usado para decidir quem responde ao E.</summary>
+    public static float DistanciaXomi = float.MaxValue;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Resetar() { EmConversa = false; DistanciaXomi = float.MaxValue; }
 
     private bool conversando;
     private int escolha;
@@ -44,18 +55,26 @@ public class NpcBandAid : MonoBehaviour
     private Image rostoImagem;
     private readonly List<MonoBehaviour> desligados = new List<MonoBehaviour>();
 
-    private void Update()
+private void Update()
     {
-        if (conversando) return;
+        if (conversando)
+        {
+            DistanciaXomi = float.MaxValue;
+            return;
+        }
 
         Transform xomi = CutsceneUtil.AcharXomi();
+        float dist = xomi != null ? Vector2.Distance(xomi.position, transform.position) : float.MaxValue;
         bool perto = xomi != null
             && Time.timeScale > 0f
             && !BatalhaRato.EmBatalha
             && MovimentoLiberado(xomi)
             && !BuscaSacoLixo.UsandoTeclaE
-            && Vector2.Distance(xomi.position, transform.position) <= distanciaInteracao;
+            && !PapelLista.Lendo
+            && dist <= distanciaInteracao
+            && dist < PapelLista.DistanciaXomi; // se o papel esta mais perto, o E e dele
 
+        DistanciaXomi = perto ? dist : float.MaxValue;
         AtualizarIcone(perto);
 
         if (perto && Input.GetKeyDown(teclaInteracao)) StartCoroutine(Conversa());
@@ -108,6 +127,8 @@ public class NpcBandAid : MonoBehaviour
     private IEnumerator Conversa()
     {
         conversando = true;
+        EmConversa = true;
+        DistanciaXomi = float.MaxValue;
         AtualizarIcone(false);
         CutsceneUtil.TravarXomi(true);
         TravarOutros(true);
@@ -129,10 +150,14 @@ public class NpcBandAid : MonoBehaviour
 
     private IEnumerator Roteiro()
     {
+        // fala extra: só se o Xomi leu a lista no chão (aparece primeiro)
         if (PapelLista.JaLido)
             yield return StartCoroutine(Fala(nome, "Vi você lendo aquela lista no chão. É lá de casa... fui eu que joguei fora."));
-        else
-            yield return StartCoroutine(Fala(nome, "Ei, você aí. Tá com cara de quem não dorme faz dias."));
+
+        // fala normal (sempre aparece, antes das opções de resposta)
+        yield return StartCoroutine(Fala(nome, "Ei, você aí. Tá com cara de quem não dorme faz dias."));
+
+
 
         yield return StartCoroutine(Escolher(
             "Tô bem. Só passando.",
@@ -240,6 +265,8 @@ public class NpcBandAid : MonoBehaviour
         dica.gameObject.SetActive(false);
     }
 
+    private const float VelocidadeTexto = 0.05f;
+
     private IEnumerator Fala(string quem, string texto)
     {
         textoNome.text = quem;
@@ -260,6 +287,7 @@ public class NpcBandAid : MonoBehaviour
         int total = textoFala.textInfo.characterCount;
         int visiveis = 0;
         float acumulado = 0f;
+        float vel = VelocidadeTexto; // mesma velocidade dos outros dialogos
 
         while (visiveis < total)
         {
@@ -270,9 +298,9 @@ public class NpcBandAid : MonoBehaviour
             else
             {
                 acumulado += Time.unscaledDeltaTime;
-                while (acumulado >= velocidadeTexto && visiveis < total)
+                while (acumulado >= vel && visiveis < total)
                 {
-                    acumulado -= velocidadeTexto;
+                    acumulado -= vel;
                     visiveis++;
                 }
             }
@@ -294,10 +322,17 @@ public class NpcBandAid : MonoBehaviour
 
         textoFala.maxVisibleCharacters = total;
         if (mostrarRosto) rostoImagem.sprite = rostos[0]; // para de "falar" quando o texto termina
-        dica.gameObject.SetActive(true);
-
         yield return null; // a tecla que pulou a digitacao nao pode pular a fala tambem
-        while (!QuerAvancar()) yield return null;
+
+        // igual aos outros dialogos: pausa curta e segue sozinho (E/Enter/Espaco pula a pausa)
+        float espera = 0f;
+        while (espera < tempoEntreFalas)
+        {
+            espera += Time.unscaledDeltaTime;
+            if (espera > 0.3f && QuerAvancar()) break;
+            yield return null;
+        }
+
 
         dica.gameObject.SetActive(false);
     }
@@ -322,6 +357,7 @@ public class NpcBandAid : MonoBehaviour
     private void Encerrar()
     {
         conversando = false;
+        EmConversa = false;
         if (canvas != null) Destroy(canvas.gameObject);
         canvas = null;
         TravarOutros(false);

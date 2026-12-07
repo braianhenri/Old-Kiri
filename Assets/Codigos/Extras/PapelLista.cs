@@ -13,8 +13,14 @@ public class PapelLista : MonoBehaviour
     /// <summary>true depois que o Xomi leu o papel (a moradora do band-aid reage a isso).</summary>
     public static bool JaLido { get; private set; }
 
+    /// <summary>true enquanto o papel esta aberto (a conversa da Alana nao pode comecar junto).</summary>
+    public static bool Lendo { get; private set; }
+
+    /// <summary>Distancia do Xomi ate o papel quando ele pode ser lido agora; senao infinito. Usado para decidir quem responde ao E.</summary>
+    public static float DistanciaXomi = float.MaxValue;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Resetar() { JaLido = false; }
+    private static void Resetar() { JaLido = false; Lendo = false; DistanciaXomi = float.MaxValue; }
 
     [Header("Interacao")]
     public float distanciaInteracao = 2.6f;
@@ -49,20 +55,25 @@ public class PapelLista : MonoBehaviour
     private RectTransform folha;
     private CanvasGroup grupo;
 
-    private void Update()
+private void Update()
     {
         if (lendo)
         {
+            DistanciaXomi = float.MaxValue;
             if (podeFechar && QuerFechar()) StartCoroutine(Fechar());
             return;
         }
 
         Transform xomi = CutsceneUtil.AcharXomi();
+        float dist = xomi != null ? Vector2.Distance(xomi.position, transform.position) : float.MaxValue;
         bool perto = xomi != null
             && MovimentoLiberado(xomi)
             && !BuscaSacoLixo.UsandoTeclaE
-            && Vector2.Distance(xomi.position, transform.position) <= distanciaInteracao;
+            && !NpcBandAid.EmConversa
+            && dist <= distanciaInteracao
+            && dist <= NpcBandAid.DistanciaXomi; // se a Alana esta mais perto, o E e dela
 
+        DistanciaXomi = perto ? dist : float.MaxValue;
         AtualizarIcone(perto);
 
         if (perto && Input.GetKeyDown(teclaInteracao)) StartCoroutine(Abrir());
@@ -113,6 +124,8 @@ public class PapelLista : MonoBehaviour
     private IEnumerator Abrir()
     {
         lendo = true;
+        Lendo = true;
+        DistanciaXomi = float.MaxValue;
         podeFechar = false;
         JaLido = true;
         AtualizarIcone(false);
@@ -155,6 +168,7 @@ public class PapelLista : MonoBehaviour
     private void Encerrar()
     {
         lendo = false;
+        Lendo = false;
         podeFechar = false;
         if (painel != null) Destroy(painel);
         painel = null;

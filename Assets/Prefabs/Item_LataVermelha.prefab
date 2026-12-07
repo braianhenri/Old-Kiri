@@ -27,7 +27,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3924811623454302015, guid: de1c93121bacb5240a29de46a14badc0, type: 3}
       propertyPath: caracteristica
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2001505553669481361, guid: de1c93121bacb5240a29de46a14badc0, type: 3}
       propertyPath: m_Sprite

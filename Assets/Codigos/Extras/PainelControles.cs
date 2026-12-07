@@ -97,7 +97,8 @@ public class PainelControles : MonoBehaviour
         if (canvas == null) return;
 
         bool menuPrincipal = SceneManager.GetActiveScene().name == CenaMenuPrincipal;
-        bool podeMostrar = menuPrincipal || PauseMenu.jogoPausado;
+        bool podeMostrar = menuPrincipal;
+        if (canvas.gameObject.activeSelf != podeMostrar) canvas.gameObject.SetActive(podeMostrar);
 
         if (!podeMostrar)
         {
