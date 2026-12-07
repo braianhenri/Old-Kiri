@@ -94,6 +94,10 @@ public class SenhorioAbordagem : MonoBehaviour
     {
         if (caixaDialogo != null) caixaDialogo.SetActive(false);
         if (painelOpcoes != null) painelOpcoes.SetActive(false);
+
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; textoFala = ui.fala; rostoImagem = ui.rosto;
     }
 
     public void Armar() { armado = true; }
@@ -174,49 +178,43 @@ public class SenhorioAbordagem : MonoBehaviour
 
     IEnumerator Escolhas()
     {
-        textoFala.text = "";
-        caixaDialogo.SetActive(false);
+        // a caixa de fala continua na tela com a ultima fala; as opcoes aparecem na caixa de opcoes padrao
+        totalOpcoes = textosOpcoes.Length;
 
-        totalOpcoes = Mathf.Min(textosOpcoes.Length, Mathf.Min(botoesOpcao.Length, textosOpcao.Length));
-        PrepararLayoutOpcoes();
-        painelOpcoes.SetActive(true);
-        mostrandoOpcoes = true;
-        SeguirXomi();
-
-        for (int i = 0; i < botoesOpcao.Length; i++)
-        {
-            bool existe = i < totalOpcoes;
-            botoesOpcao[i].gameObject.SetActive(existe);
-            Transform painel = PainelDaOpcao(i);
-            if (painel != null) painel.gameObject.SetActive(false);
-            if (!existe) continue;
-            textosOpcao[i].text = "";
-            botoesOpcao[i].interactable = false; // o Xomi nunca chega a escolher
-            botoesOpcao[i].onClick.RemoveAllListeners();
-        }
-
+        RectTransform areaOpcoes;
+        GameObject caixaOpcoes = UIRapida.CaixaOpcoes(textosOpcoes, out areaOpcoes);
+        TMP_Text[] linhas = new TMP_Text[totalOpcoes];
+        float alturaLinha = 1f / Mathf.Max(1, totalOpcoes);
         for (int i = 0; i < totalOpcoes; i++)
         {
-            Transform painel = PainelDaOpcao(i);
-            if (painel != null) painel.gameObject.SetActive(true);
+            linhas[i] = UIRapida.Texto(areaOpcoes, "Opcao_" + i, "", 38f, TextAlignmentOptions.MidlineLeft, Color.white,
+                new Vector2(0f, 1f - (i + 1) * alturaLinha), new Vector2(1f, 1f - i * alturaLinha));
+            linhas[i].rectTransform.offsetMin = new Vector2(54f, 0f);
+            linhas[i].rectTransform.offsetMax = new Vector2(-10f, 0f);
+            linhas[i].textWrappingMode = TextWrappingModes.NoWrap;
+            linhas[i].gameObject.SetActive(false);
+        }
+
+        // opcoes aparecem uma a uma... e o senhorio corta no meio
+        for (int i = 0; i < totalOpcoes; i++)
+        {
+            linhas[i].gameObject.SetActive(true);
 
             if (i == interromperNaOpcao)
             {
                 // digita so um pedaco e o senhorio atropela
                 string t = textosOpcoes[i];
                 int corte = Mathf.Clamp(letrasAntesDeInterromper, 0, t.Length);
-                yield return StartCoroutine(DigitarOpcao(textosOpcao[i], t.Substring(0, corte)));
-                textosOpcao[i].text += "-";
+                yield return StartCoroutine(DigitarOpcao(linhas[i], t.Substring(0, corte)));
+                linhas[i].text += "-";
                 yield return new WaitForSeconds(0.5f);
                 break;
             }
-            yield return StartCoroutine(DigitarOpcao(textosOpcao[i], textosOpcoes[i]));
+            yield return StartCoroutine(DigitarOpcao(linhas[i], textosOpcoes[i]));
         }
         yield return new WaitForSeconds(0.3f);
 
-        mostrandoOpcoes = false;
-        painelOpcoes.SetActive(false);
-        caixaDialogo.SetActive(true);
+        Destroy(caixaOpcoes);
         foreach (FalaCena f in falasInterrupcao) yield return StartCoroutine(Falar(f));
     }
 
@@ -260,6 +258,7 @@ public class SenhorioAbordagem : MonoBehaviour
     IEnumerator Falar(FalaCena fala)
     {
         textoFala.text = "";
+        UIRapida.DefinirNome(fala.jogador ? "Xomi" : "Senhorio");
         Sprite[] faces = fala.jogador ? rostosJogador : rostosSenhorio;
         bool temFace = faces != null && faces.Length > 0;
         if (rostoImagem != null)

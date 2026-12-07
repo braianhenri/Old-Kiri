@@ -129,6 +129,15 @@ public class DialogoTaison : MonoBehaviour
     [Tooltip("Onde o Senhorio esta: a seta guia aponta para ca depois da conversa.")]
     public Transform alvoSenhorio;
     public GameObject setaGuia;
+    [Header("Voltar ao Senhorio")]
+    [Tooltip("Ligado: depois da conversa com o Taison a tela escurece e vai direto para a cena do senhorio (sem andar a rua de volta). Desligado: o jeito antigo (seta + saida de baixo do mapa).")]
+    public bool voltarDireto = true;
+    public string cenaSenhorio = "cena03";
+    public float tempoFadeVolta = 1f;
+
+    [Header("Se o Xomi leu o papel da lista no caminho")]
+    [Tooltip("Pensamento do Xomi antes de falar com o Taison, so se ele leu o papel. Deixe vazio para nao ter.")]
+    [TextArea(1, 3)] public string pensamentoSeLeuPapel = "(Aquela lista no chão... água ou pão. Será que é assim por aqui?)";
     [Header("Falas DEPOIS da batalha: derrota e fuga (edite aqui no Inspector)")]
     [Tooltip("Se o Xomi perder (cair). Ele volta aqui de pé, com a vida cheia.")]
     public Fala[] falasDerrota = { new Fala { quem = Quem.Taison, texto = "Tá vendo? Não aguenta nem um round." } };
@@ -161,6 +170,10 @@ void Start()
         caixaDialogo.SetActive(false);
         if (painelOpcoes != null) painelOpcoes.SetActive(false);
         if (iconeInteracao != null) iconeInteracao.SetActive(false);
+
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; textoFala = ui.fala; rostoImagem = ui.rosto; textoNome = ui.nome;
 
         // voltando da batalha: reabre a conversa com o Taison
         if (RetornoBatalha.Voltando && RetornoBatalha.Cena == SceneManager.GetActiveScene().name)
@@ -210,9 +223,14 @@ void Start()
         AtualizarIcone();
         if (scriptMovimento != null) scriptMovimento.enabled = false;
         CutsceneUtil.TravarXomi(true); // zera velocidade e animacao: o Xomi fica realmente parado
+        // o Xomi leu o papel da lista no caminho: pensamento em balao sobre a cabeca dele (antes da caixa de dialogo)
+        if (PapelLista.JaLido && !string.IsNullOrEmpty(pensamentoSeLeuPapel))
+            yield return StartCoroutine(BalaoPensamento(pensamentoSeLeuPapel));
+
         caixaDialogo.SetActive(true);
 
-        // Conversa antes da escolha
+
+                // Conversa antes da escolha
         foreach (Fala fala in falasIniciais)
         {
             yield return StartCoroutine(DigitarTexto(fala));
@@ -231,6 +249,7 @@ void Start()
         CutsceneUtil.TravarXomi(false);
 
         ArmarSenhorio();
+        if (voltarDireto) { yield return StartCoroutine(IrAoSenhorio()); yield break; }
         dialogoAtivo = false;
         AtualizarIcone();
     }
@@ -238,59 +257,22 @@ void Start()
     // Mostra uma lista de opcoes, espera a escolha, roda a resposta (e a escolha seguinte, se houver)
     IEnumerator Escolher(OpcaoDialogo[] lista)
     {
-        if (lista == null || lista.Length == 0 || painelOpcoes == null) yield break;
+        if (lista == null || lista.Length == 0) yield break;
         opcoesAtuais = lista;
         {
-            textoFala.text = "";
-            if (textoNome != null) textoNome.text = "";
-
-            // Esconde a caixa do Taison enquanto ninguem esta falando (so as opcoes aparecem)
-            caixaDialogo.SetActive(false);
             escolha = -1;
 
-            if (lista.Length > botoesOpcao.Length)
-                Debug.LogWarning("Tem mais opcoes do que botoes! Adicione mais botoes na lista.");
+            // Caixa de opcoes padrao (mesmo layout da Alana); a caixa de fala continua com a ultima fala
+            string[] textosEscolha = new string[lista.Length];
+            for (int i = 0; i < lista.Length; i++) textosEscolha[i] = lista[i].textoOpcao;
 
-            // Mostra o painel perto do Xomi (opcoes escondidas e travadas ate serem digitadas)
-            PrepararLayoutOpcoes();
-            painelOpcoes.SetActive(true);
-            mostrandoOpcoes = true;
-            SeguirXomi();
+            RectTransform areaOpcoes;
+            GameObject caixaOpcoes = UIRapida.CaixaOpcoes(textosEscolha, out areaOpcoes);
+            MenuRapido menu = MenuRapido.Criar(areaOpcoes, textosEscolha.Length, 38f);
+            yield return StartCoroutine(menu.Escolher(textosEscolha, false));
+            escolha = menu.Escolha;
+            Destroy(caixaOpcoes);
 
-            for (int i = 0; i < botoesOpcao.Length; i++)
-            {
-                bool existe = OpcaoExiste(i);
-                botoesOpcao[i].gameObject.SetActive(existe);
-                Transform painelOp = PainelDaOpcao(i);
-                if (painelOp != null) painelOp.gameObject.SetActive(false);
-                if (!existe) continue;
-
-                textosOpcao[i].text = "";
-                botoesOpcao[i].interactable = false;
-
-                int indice = i; // copia necessaria pro clique pegar o indice certo
-                botoesOpcao[i].onClick.RemoveAllListeners();
-                botoesOpcao[i].onClick.AddListener(() => escolha = indice);
-            }
-
-            // Digita uma opcao de cada vez: 1, depois 2, depois 3
-            for (int i = 0; i < botoesOpcao.Length; i++)
-            {
-                if (!OpcaoExiste(i)) continue;
-                Transform painelOp = PainelDaOpcao(i);
-                if (painelOp != null) painelOp.gameObject.SetActive(true);
-                yield return StartCoroutine(DigitarOpcao(textosOpcao[i], lista[i].textoOpcao));
-            }
-
-            // So libera o clique depois que as tres terminaram de ser digitadas
-            for (int i = 0; i < botoesOpcao.Length; i++)
-                if (OpcaoExiste(i)) botoesOpcao[i].interactable = true;
-
-            yield return new WaitUntil(() => escolha != -1);
-            mostrandoOpcoes = false;
-            painelOpcoes.SetActive(false);
-
-            // Alguem vai voltar a falar: mostra a caixa de novo
             caixaDialogo.SetActive(true);
 
             int idx = escolha;
@@ -399,7 +381,12 @@ IEnumerator IniciarBatalha()
 
         yield return StartCoroutine(fade.Animar(0f, tempoFadeBatalha));
 
-        Fala[] falas = falasFuga;
+// guarda como foi a luta (o senhorio e o final comentam)
+        if (resultado == ResultadoBatalha.Vitoria) EstadoXomi.LutaTaison = 1;
+        else if (resultado == ResultadoBatalha.Derrota) EstadoXomi.LutaTaison = 2;
+        else if (resultado == ResultadoBatalha.Fuga) EstadoXomi.LutaTaison = 3;
+
+                Fala[] falas = falasFuga;
         if (resultado == ResultadoBatalha.Vitoria) falas = falasEntregaDinheiro;
         else if (resultado == ResultadoBatalha.Derrota) falas = falasDerrota;
 
@@ -407,7 +394,7 @@ IEnumerator IniciarBatalha()
         {
             caixaDialogo.SetActive(true);
             foreach (Fala fala in falas) yield return StartCoroutine(DigitarTexto(fala));
-            caixaDialogo.SetActive(false);
+            if (resultado != ResultadoBatalha.Vitoria) caixaDialogo.SetActive(false); // na vitoria a caixa fica ate as opcoes
         }
 
         if (resultado == ResultadoBatalha.Vitoria)
@@ -419,6 +406,7 @@ IEnumerator IniciarBatalha()
         }
 
         ArmarSenhorio();
+        if (voltarDireto) { yield return StartCoroutine(IrAoSenhorio()); yield break; }
         if (scriptMovimento != null) scriptMovimento.enabled = true;
         CutsceneUtil.TravarXomi(false);
         dialogoAtivo = false;
@@ -512,6 +500,101 @@ IEnumerator IniciarBatalha()
                 painel.position = new Vector3(x, topo - posicao * passo, 0f);
             posicao++;
         }
+    }
+
+    // Pensamento do Xomi: balao com bolinhas acima da cabeca dele (sem nome/rosto), texto digitado letra por letra
+    IEnumerator BalaoPensamento(string texto)
+    {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        Camera cam = Camera.main;
+        if (p == null || cam == null) yield break;
+
+        Canvas canvas = UIRapida.CriarCanvas("BalaoPensamento", 4000);
+        RectTransform canvasRect = canvas.GetComponent<RectTransform>();
+        Camera camUI = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+
+        RectTransform balao = UIRapida.Caixa(canvas.transform, "Balao", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
+        balao.pivot = new Vector2(0.5f, 0f);
+        balao.sizeDelta = new Vector2(900f, 190f);
+
+        TextMeshProUGUI fala = UIRapida.Texto(balao, "Pensamento", "", 40f, TextAlignmentOptions.Center, Color.white, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f));
+        fala.fontStyle = FontStyles.Italic;
+        fala.textWrappingMode = TextWrappingModes.Normal;
+        if (textoFala != null) fala.font = textoFala.font;
+
+        // bolinhas do balao de pensamento (grande perto do balao, pequena perto da cabeca)
+        RectTransform bolaGrande = NovaBolinha(canvas.transform, 30f);
+        RectTransform bolaPequena = NovaBolinha(canvas.transform, 18f);
+
+        Renderer r = p.GetComponent<Renderer>();
+        float acumulado = 0f, contadorSom = 0f, espera = 0f;
+        int visiveis = 0;
+        bool digitando = true;
+
+        while (true)
+        {
+            // acompanha a cabeca do Xomi
+            Vector3 topo = p.transform.position;
+            if (r != null) topo = new Vector3(r.bounds.center.x, r.bounds.max.y, topo.z);
+            Vector2 local;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, cam.WorldToScreenPoint(topo), camUI, out local);
+            float meia = canvasRect.rect.width * 0.5f - 460f;
+            balao.anchoredPosition = new Vector2(Mathf.Clamp(local.x, -meia, meia), local.y + 85f);
+            bolaGrande.anchoredPosition = local + new Vector2(0f, 55f);
+            bolaPequena.anchoredPosition = local + new Vector2(0f, 28f);
+
+            if (digitando)
+            {
+                acumulado += Time.deltaTime;
+                while (acumulado >= velocidadeTexto && visiveis < texto.Length)
+                {
+                    acumulado -= velocidadeTexto;
+                    char letra = texto[visiveis++];
+                    if (letra != ' ' && audioSource != null && somTeclado != null && contadorSom <= 0f)
+                    {
+                        audioSource.PlayOneShot(somTeclado);
+                        contadorSom = intervaloSom;
+                    }
+                    contadorSom -= velocidadeTexto;
+                }
+                fala.text = texto.Substring(0, visiveis);
+                if (visiveis >= texto.Length) digitando = false;
+            }
+            else
+            {
+                espera += Time.deltaTime;
+                bool pular = espera > 0.3f && (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space));
+                if (espera >= tempoEntreFalas || pular) break;
+            }
+
+            yield return null;
+        }
+
+        Destroy(canvas.gameObject);
+    }
+
+    RectTransform NovaBolinha(Transform pai, float tamanho)
+    {
+        GameObject borda = new GameObject("Bolinha", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        borda.transform.SetParent(pai, false);
+        Image img = borda.GetComponent<Image>();
+        img.color = new Color(0.82f, 0.55f, 1f, 1f);
+        img.raycastTarget = false;
+        RectTransform rt = img.rectTransform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = new Vector2(tamanho, tamanho);
+
+        GameObject miolo = new GameObject("Miolo", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        miolo.transform.SetParent(borda.transform, false);
+        Image im = miolo.GetComponent<Image>();
+        im.color = new Color(0.07f, 0.04f, 0.13f, 1f);
+        im.raycastTarget = false;
+        RectTransform rm = im.rectTransform;
+        rm.anchorMin = Vector2.zero;
+        rm.anchorMax = Vector2.one;
+        rm.offsetMin = new Vector2(4f, 4f);
+        rm.offsetMax = new Vector2(-4f, -4f);
+        return rt;
     }
 
     // Digita a opcao letra por letra, igual as falas
@@ -624,7 +707,22 @@ IEnumerator IniciarBatalha()
         }
     }
 
-    // Depois da conversa: a seta guia volta, agora apontando para o Senhorio
+// Depois do Taison: um respiro, fade e vai direto para o senhorio (cena03), sem andar a rua de volta
+    IEnumerator IrAoSenhorio()
+    {
+        if (caixaDialogo != null) caixaDialogo.SetActive(false);
+        if (painelOpcoes != null) painelOpcoes.SetActive(false);
+        CutsceneUtil.TravarXomi(true);
+        yield return new WaitForSeconds(0.6f);
+
+        TelaFade fade = TelaFade.Criar(0f);
+        yield return StartCoroutine(fade.Animar(1f, tempoFadeVolta));
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(cenaSenhorio);
+    }
+
+        // Depois da conversa: a seta guia volta, agora apontando para o Senhorio
     // O senhorio espera na cena03 (ver SaidaParaSenhorio e RetornoAoSenhorio).
 
 void ArmarSenhorio()
@@ -636,6 +734,7 @@ void ArmarSenhorio()
 
     void MostrarSetaSenhorio()
     {
+        if (voltarDireto) return; // sem caminhada de volta, nao precisa da seta
         SetaGuia seta = setaGuia != null ? setaGuia.GetComponent<SetaGuia>() : FindFirstObjectByType<SetaGuia>(FindObjectsInactive.Include);
         if (seta == null) return;
         if (alvoSenhorio != null) seta.alvo = alvoSenhorio;

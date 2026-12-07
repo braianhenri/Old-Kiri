@@ -46,6 +46,18 @@ public class SenhorioFinal : MonoBehaviour
     [Tooltip("Parte do nome do item de dinheiro no inventario")]
     public string nomeItemDinheiro = "Dinheiro";
 
+    [Header("Reacao ao que o Xomi fez com o Taison (so sabor, nao muda o final)")]
+    [TextArea(1, 3)] public string falaSeVenceu = "Voltou inteiro e com cara de quem resolveu. Gosto disso.";
+    [TextArea(1, 3)] public string falaSePerdeu = "Voltou todo amassado… um velho bêbado te deu uma surra?";
+    [TextArea(1, 3)] public string falaSeFugiu = "Voltou correndo, né? Medroso.";
+
+    [Header("Pensamento do Xomi antes dos creditos (final do 'Nada nao')")]
+    [TextArea(1, 3)] public string[] pensamentoFinalCalado = new string[]
+    {
+        "Ele não mentiu. Eu sei que não.",
+        "Mas eu fiquei calado."
+    };
+
     [Header("Levar o Xomi pela mao")]
     public float velocidadeChegada = 6f;
     public float velocidadeLevar = 5f;
@@ -82,6 +94,10 @@ public class SenhorioFinal : MonoBehaviour
         if (sr != null && parado != null) sr.sprite = parado;
         if (caixaDialogo != null) caixaDialogo.SetActive(false);
         if (painelOpcoes != null) painelOpcoes.SetActive(false);
+
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; textoFala = ui.fala; rostoImagem = ui.rosto;
     }
 
     void Update()
@@ -150,7 +166,15 @@ public class SenhorioFinal : MonoBehaviour
         EstadoXomi.Itens[i] = null;
     }
 
-    // ---------- conversa ----------
+string ReacaoLuta()
+    {
+        if (EstadoXomi.LutaTaison == 1) return falaSeVenceu;
+        if (EstadoXomi.LutaTaison == 2) return falaSePerdeu;
+        if (EstadoXomi.LutaTaison == 3) return falaSeFugiu;
+        return "";
+    }
+
+        // ---------- conversa ----------
 
     IEnumerator Cena()
     {
@@ -159,7 +183,11 @@ public class SenhorioFinal : MonoBehaviour
         CutsceneUtil.XomiOlhar(false);
         yield return new WaitForSeconds(0.3f);
 
-        // opcao 1 so existe se o Xomi realmente tem o dinheiro
+// o senhorio comenta como foi a luta com o Taison (se houve)
+        string reacao = ReacaoLuta();
+        if (!string.IsNullOrEmpty(reacao)) yield return StartCoroutine(Falar(false, reacao));
+
+                // opcao 1 so existe se o Xomi realmente tem o dinheiro
         List<string> textos = new List<string>();
         List<int> caminhos = new List<int>();
         if (AcharDinheiro() >= 0)
@@ -237,6 +265,9 @@ public class SenhorioFinal : MonoBehaviour
         else
         {
             yield return StartCoroutine(Falar(false, "Foi oq eu pensei"));
+            if (pensamentoFinalCalado != null)
+                foreach (string pensamento in pensamentoFinalCalado)
+                    yield return StartCoroutine(Falar(true, pensamento));
             caixaDialogo.SetActive(false);
             if (finalJogo != null) finalJogo.IniciarCreditos(false);
             else Debug.LogWarning("SenhorioFinal: 'Final Jogo' esta vazio, os creditos nao vao subir.", this);
@@ -294,6 +325,7 @@ public class SenhorioFinal : MonoBehaviour
         }
         if (ax != null) ax.SetBool("Andando", false);
         Parar();
+        yield return new WaitForSeconds(0.8f);
 
         if (finalJogo != null) finalJogo.IniciarCreditos(false);
         else Debug.LogWarning("SenhorioFinal: 'Final Jogo' esta vazio, os creditos nao vao subir.", this);
@@ -303,6 +335,7 @@ public class SenhorioFinal : MonoBehaviour
     {
         if (!caixaDialogo.activeSelf) caixaDialogo.SetActive(true);
         textoFala.text = "";
+        UIRapida.DefinirNome(jogador ? "Xomi" : "Senhorio");
         Sprite[] faces = jogador ? rostosJogador : rostosSenhorio;
         bool temFace = faces != null && faces.Length > 0;
         if (rostoImagem != null)
@@ -343,44 +376,17 @@ public class SenhorioFinal : MonoBehaviour
 
     IEnumerator Escolher(List<string> textos)
     {
-        textoFala.text = "";
-        caixaDialogo.SetActive(false);
         escolha = -1;
 
-        totalOpcoes = Mathf.Min(textos.Count, Mathf.Min(botoesOpcao.Length, textosOpcao.Length));
-        PrepararLayoutOpcoes();
-        painelOpcoes.SetActive(true);
-        mostrandoOpcoes = true;
-        SeguirXomi();
+        // Caixa de opcoes padrao (mesmo layout da Alana); a caixa de fala continua com a ultima fala
+        string[] lista = textos.ToArray();
+        RectTransform areaOpcoes;
+        GameObject caixaOpcoes = UIRapida.CaixaOpcoes(lista, out areaOpcoes);
+        MenuRapido menu = MenuRapido.Criar(areaOpcoes, lista.Length, 38f);
+        yield return StartCoroutine(menu.Escolher(lista, false));
+        escolha = menu.Escolha;
+        Destroy(caixaOpcoes);
 
-        for (int i = 0; i < botoesOpcao.Length; i++)
-        {
-            bool existe = i < totalOpcoes;
-            botoesOpcao[i].gameObject.SetActive(existe);
-            Transform painel = PainelDaOpcao(i);
-            if (painel != null) painel.gameObject.SetActive(false);
-            if (!existe) continue;
-
-            textosOpcao[i].text = "";
-            botoesOpcao[i].interactable = false;
-
-            int indice = i;
-            botoesOpcao[i].onClick.RemoveAllListeners();
-            botoesOpcao[i].onClick.AddListener(() => escolha = indice);
-        }
-
-        for (int i = 0; i < totalOpcoes; i++)
-        {
-            Transform painel = PainelDaOpcao(i);
-            if (painel != null) painel.gameObject.SetActive(true);
-            yield return StartCoroutine(DigitarOpcao(textosOpcao[i], textos[i]));
-        }
-
-        for (int i = 0; i < totalOpcoes; i++) botoesOpcao[i].interactable = true;
-
-        yield return new WaitUntil(() => escolha != -1);
-        mostrandoOpcoes = false;
-        painelOpcoes.SetActive(false);
         caixaDialogo.SetActive(true);
     }
 

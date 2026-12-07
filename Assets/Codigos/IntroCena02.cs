@@ -41,6 +41,11 @@ public class IntroCena02 : MonoBehaviour
         yield return StartCoroutine(fade.Animar(0f, tempoFade));
         yield return new WaitForSeconds(esperaAposFade);
 
+        // caixa de fala padrao (mesmo layout da Alana)
+        if (caixaDialogo != null) caixaDialogo.SetActive(false);
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; textoFala = ui.fala; rostoImagem = ui.rosto;
+
         if (caixaDialogo != null && textoFala != null && falas != null && falas.Length > 0)
         {
             caixaDialogo.SetActive(true);
@@ -53,6 +58,7 @@ public class IntroCena02 : MonoBehaviour
 
     IEnumerator Falar(string texto)
     {
+        UIRapida.DefinirNome("Senhorio");
         textoFala.text = "";
         bool temFace = rostosSenhorio != null && rostosSenhorio.Length > 0;
         if (rostoImagem != null)

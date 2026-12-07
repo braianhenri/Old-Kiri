@@ -18,6 +18,9 @@ public class DialogoGatilho : MonoBehaviour
     [TextArea(3, 5)]
     public string fala;
 
+    [Tooltip("Nome mostrado na caixa de fala")]
+    public string nomeFalante = "Xomi";
+
     [Header("Velocidade")]
     public float velocidadeTexto = 0.05f;
 
@@ -34,6 +37,10 @@ public class DialogoGatilho : MonoBehaviour
     private void Start()
     {
         caixaDialogo.SetActive(false);
+
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; texto = ui.fala; rostoImagem = ui.rosto;
     }
 
     private void OnTriggerEnter2D(Collider2D outro)
@@ -48,11 +55,15 @@ public class DialogoGatilho : MonoBehaviour
     IEnumerator MostrarDialogo()
     {
         CutsceneUtil.TravarXomi(true); // Xomi fica parado durante a fala
+        UIRapida.DefinirNome(nomeFalante);
         caixaDialogo.SetActive(true);
         texto.text = "";
 
         if (rostoImagem != null && rostoParado != null)
+        {
+            rostoImagem.enabled = true;
             rostoImagem.sprite = rostoParado;
+        }
 
         float contadorSom = 0f;
 

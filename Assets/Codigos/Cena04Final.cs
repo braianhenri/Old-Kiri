@@ -68,6 +68,10 @@ public class Cena04Final : MonoBehaviour
         CriarHud();
         AtualizarHud();
 
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; textoFala = ui.fala; rostoImagem = ui.rosto;
+
         TelaFade fade = TelaFade.Criar(1f);
         ocupado = true;
         CutsceneUtil.TravarXomi(true);
@@ -113,6 +117,7 @@ public class Cena04Final : MonoBehaviour
         CutsceneUtil.TravarXomi(true);
 
         caixaDialogo.SetActive(true);
+        UIRapida.DefinirNome("");
         foreach (string f in m.falas) yield return StartCoroutine(Falar(f, m.rostos));
         caixaDialogo.SetActive(false);
 
@@ -132,7 +137,10 @@ public class Cena04Final : MonoBehaviour
         if (falasFinais != null && falasFinais.Length > 0)
         {
             caixaDialogo.SetActive(true);
-            foreach (string f in falasFinais) yield return StartCoroutine(Falar(f, rostosJogador));
+            UIRapida.DefinirNome("Xomi");
+            List<string> linhasFinais = new List<string>(falasFinais);
+            if (EstadoXomi.LutaTaison == 1) linhasFinais.Add("E eu ainda bati em um deles…");
+            foreach (string f in linhasFinais) yield return StartCoroutine(Falar(f, rostosJogador));
             caixaDialogo.SetActive(false);
         }
 

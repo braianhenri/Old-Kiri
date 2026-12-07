@@ -57,9 +57,10 @@ MonoBehaviour:
     volume: 0.6
     variacaoDeTom: 0.08
   - som: 1
-    clips: []
+    clips:
+    - {fileID: 8300000, guid: a22944ca5cadc8b4f9690b9de96230e5, type: 3}
     volume: 1
-    variacaoDeTom: 0.03
+    variacaoDeTom: 0
   - som: 3
     clips: []
     volume: 1

@@ -132,12 +132,12 @@ TextureImporter:
       name: mulher_azul_0
       rect:
         serializedVersion: 2
-        x: 22
-        y: 78
-        width: 20
-        height: 37
+        x: 220
+        y: 780
+        width: 200
+        height: 370
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -153,12 +153,12 @@ TextureImporter:
       name: mulher_azul_1
       rect:
         serializedVersion: 2
-        x: 22
-        y: 14
-        width: 20
-        height: 36
+        x: 220
+        y: 140
+        width: 200
+        height: 360
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -173,7 +173,7 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4c0f7b5ecaa29924399c9879f1e70964
     internalID: 0
     vertices: []
     indices: 

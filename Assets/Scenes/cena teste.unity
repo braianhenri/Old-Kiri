@@ -1618,6 +1618,72 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 265824298}
   m_CullTransparentMesh: 1
+--- !u!1001 &306052424
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 388285730}
+    m_Modifications:
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.375
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.725
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620880264707372381, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_Name
+      value: Poste de Rua (Poste Roxo 2 (Tulipa))
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+--- !u!4 &306052425 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+  m_PrefabInstance: {fileID: 306052424}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &325097348
 GameObject:
   m_ObjectHideFlags: 0
@@ -2162,6 +2228,41 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &388285729
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 388285730}
+  m_Layer: 0
+  m_Name: Postes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &388285730
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 388285729}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1787736710}
+  - {fileID: 1686888421}
+  - {fileID: 804874155}
+  - {fileID: 306052425}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &400595923
@@ -4234,7 +4335,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &760328083
 Transform:
   m_ObjectHideFlags: 0
@@ -4683,6 +4784,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 774943380}
   m_CullTransparentMesh: 1
+--- !u!1001 &804874154
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 388285730}
+    m_Modifications:
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.375
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -12.275
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620880264707372381, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_Name
+      value: Poste de Rua (Poste Ambar 2 (falhando))
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+--- !u!4 &804874155 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+  m_PrefabInstance: {fileID: 804874154}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &805327532
 GameObject:
   m_ObjectHideFlags: 0
@@ -5524,7 +5687,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &992611448
 Transform:
   m_ObjectHideFlags: 0
@@ -6932,7 +7095,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1316897120
 Transform:
   m_ObjectHideFlags: 0
@@ -8022,7 +8185,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1482054807
 Transform:
   m_ObjectHideFlags: 0
@@ -9972,6 +10135,72 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.0200002, y: 5.12}
   m_EdgeRadius: 0
+--- !u!1001 &1686888420
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 388285730}
+    m_Modifications:
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.375
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -26.275
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620880264707372381, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_Name
+      value: Poste de Rua (Poste Roxo 1 (buraco))
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+--- !u!4 &1686888421 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+  m_PrefabInstance: {fileID: 1686888420}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1688568069
 GameObject:
   m_ObjectHideFlags: 0
@@ -10706,6 +10935,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1767677609}
   m_CullTransparentMesh: 1
+--- !u!1001 &1787736709
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 388285730}
+    m_Modifications:
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.375
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -36.275
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620880264707372381, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+      propertyPath: m_Name
+      value: Poste de Rua (Poste Ambar 1 (inicio))
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+--- !u!4 &1787736710 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 774931092082634831, guid: 735fd9ba4e45262418a3405430fd8c0e, type: 3}
+  m_PrefabInstance: {fileID: 1787736709}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1805163127
 GameObject:
   m_ObjectHideFlags: 0
@@ -13044,3 +13335,4 @@ SceneRoots:
   - {fileID: 452116652}
   - {fileID: 1716617597}
   - {fileID: 455365109}
+  - {fileID: 388285730}

@@ -111,6 +111,10 @@ public class DialogoTulipa : MonoBehaviour
     {
         caixaDialogo.SetActive(false);
         if (painelOpcoes != null) painelOpcoes.SetActive(false);
+
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; textoFala = ui.fala; rostoImagem = ui.rosto; textoNome = ui.nome;
     }
 
 void OnTriggerEnter2D(Collider2D outro)
@@ -138,58 +142,21 @@ void OnTriggerEnter2D(Collider2D outro)
             yield return StartCoroutine(DigitarTexto(fala));
 
         // Escolha (so acontece se tiver opcoes cadastradas)
-        if (opcoes.Length > 0 && painelOpcoes != null)
+        if (opcoes.Length > 0)
         {
-            textoFala.text = "";
-            if (textoNome != null) textoNome.text = "";
-
-            // Esconde a caixa da Tulipa enquanto ninguem esta falando (so as opcoes aparecem)
-            caixaDialogo.SetActive(false);
             escolha = -1;
 
-            if (opcoes.Length > botoesOpcao.Length)
-                Debug.LogWarning("Tem mais opcoes do que botoes! Adicione mais botoes na lista.");
+            // Caixa de opcoes padrao (mesmo layout da Alana); a caixa de fala continua com a ultima fala
+            string[] textosEscolha = new string[opcoes.Length];
+            for (int i = 0; i < opcoes.Length; i++) textosEscolha[i] = opcoes[i].textoOpcao;
 
-            // Mostra o painel perto do Xomi (opcoes escondidas e travadas ate serem digitadas)
-            PrepararLayoutOpcoes();
-            painelOpcoes.SetActive(true);
-            mostrandoOpcoes = true;
-            SeguirXomi();
+            RectTransform areaOpcoes;
+            GameObject caixaOpcoes = UIRapida.CaixaOpcoes(textosEscolha, out areaOpcoes);
+            MenuRapido menu = MenuRapido.Criar(areaOpcoes, textosEscolha.Length, 38f);
+            yield return StartCoroutine(menu.Escolher(textosEscolha, false));
+            escolha = menu.Escolha;
+            Destroy(caixaOpcoes);
 
-            for (int i = 0; i < botoesOpcao.Length; i++)
-            {
-                bool existe = OpcaoExiste(i);
-                botoesOpcao[i].gameObject.SetActive(existe);
-                Transform painelOp = PainelDaOpcao(i);
-                if (painelOp != null) painelOp.gameObject.SetActive(false);
-                if (!existe) continue;
-
-                textosOpcao[i].text = "";
-                botoesOpcao[i].interactable = false;
-
-                int indice = i; // copia necessaria pro clique pegar o indice certo
-                botoesOpcao[i].onClick.RemoveAllListeners();
-                botoesOpcao[i].onClick.AddListener(() => escolha = indice);
-            }
-
-            // Digita uma opcao de cada vez: 1, depois 2, depois 3
-            for (int i = 0; i < botoesOpcao.Length; i++)
-            {
-                if (!OpcaoExiste(i)) continue;
-                Transform painelOp = PainelDaOpcao(i);
-                if (painelOp != null) painelOp.gameObject.SetActive(true);
-                yield return StartCoroutine(DigitarOpcao(textosOpcao[i], opcoes[i].textoOpcao));
-            }
-
-            // So libera o clique depois que as tres terminaram de ser digitadas
-            for (int i = 0; i < botoesOpcao.Length; i++)
-                if (OpcaoExiste(i)) botoesOpcao[i].interactable = true;
-
-            yield return new WaitUntil(() => escolha != -1);
-            mostrandoOpcoes = false;
-            painelOpcoes.SetActive(false);
-
-            // Alguem vai voltar a falar: mostra a caixa de novo
             caixaDialogo.SetActive(true);
 
             OpcaoDialogo escolhida = opcoes[escolha];

@@ -34,6 +34,10 @@ public class DialogoBuraco : MonoBehaviour
     private void Start()
     {
         caixaDialogo.SetActive(false);
+
+        // caixa de fala padrao (mesmo layout da Alana)
+        UIRapida.CaixaDeFala ui = UIRapida.CaixaPadrao();
+        caixaDialogo = ui.caixa; texto = ui.fala; rostoImagem = ui.rosto;
     }
 
     private void OnTriggerEnter2D(Collider2D outro)
@@ -48,6 +52,7 @@ public class DialogoBuraco : MonoBehaviour
     IEnumerator MostrarDialogo()
     {
         CutsceneUtil.TravarXomi(true); // Xomi fica parado durante a fala
+        UIRapida.DefinirNome("Xomi");
         caixaDialogo.SetActive(true);
         texto.text = "";
 
@@ -56,7 +61,10 @@ public class DialogoBuraco : MonoBehaviour
         float contadorSom = 0f;
 
         if (rostoImagem != null && rostos.Length > 0)
+        {
+            rostoImagem.enabled = true;
             rostoImagem.sprite = rostos[0];
+        }
 
         foreach (char letra in fala)
         {
