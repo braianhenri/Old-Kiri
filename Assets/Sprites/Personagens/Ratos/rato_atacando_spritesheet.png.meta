@@ -202,7 +202,11 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      rato_atacando_spritesheet_0: 9123296673934009860
+      rato_atacando_spritesheet_1: 1979629516834329417
+      rato_atacando_spritesheet_2: -5720440152008204909
+      rato_atacando_spritesheet_3: 4666004472583149687
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
