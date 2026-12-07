@@ -128,6 +128,7 @@ private void Update()
         DistanciaXomi = float.MaxValue;
         podeFechar = false;
         JaLido = true;
+        GerenciadorSons.Tocar(Som.Papel);
         AtualizarIcone(false);
         CutsceneUtil.TravarXomi(true);
 

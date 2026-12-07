@@ -387,6 +387,8 @@ public class IventarioJogador : MonoBehaviour
             return;
         }
 
+        if (EhFaca(item)) GerenciadorSons.Tocar(Som.Faca);
+
         // Se o item nao teve efeito, ele nao e gasto.
         if (!AplicarEfeito(item))
         {
@@ -447,6 +449,11 @@ public class IventarioJogador : MonoBehaviour
 
         MostrarMensagem("Usou " + NomeDoItem(item) + ": " + item.Valor.ToString("+#;-#") + " em " + nomeAtributo + " (agora " + total + ")");
         return true;
+    }
+
+    private static bool EhFaca(DadosItem item)
+    {
+        return NomeDoItem(item).ToLowerInvariant().Contains("faca");
     }
 
     private void UsarItemSelecionado()
@@ -555,6 +562,7 @@ public class IventarioJogador : MonoBehaviour
         }
 
         itemSelecionado = indice;
+        if (EhFaca(item)) GerenciadorSons.Tocar(Som.Faca);
 
         if (botaoUsar != null)
         {

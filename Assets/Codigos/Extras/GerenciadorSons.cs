@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -16,7 +17,9 @@ public enum Som
     InventarioAbrir,
     InventarioFechar,
     ItemPego,
-    ItemUsado
+    ItemUsado,
+    Papel,
+    Faca
 }
 
 [Serializable]
@@ -50,7 +53,21 @@ public class GerenciadorSons : MonoBehaviour
     [Header("Volume")]
     [Range(0f, 1f)] public float volumeGeral = 1f;
 
-    [Header("Passos do Xomi")]
+    [Header("Musica de fundo (toca em loop, uma por vez)")]
+    [Tooltip("Toca na cena MenuPrincipal e para sozinha quando o jogo comeca.")]
+    public AudioClip musicaMenu;
+    [Tooltip("Som ambiente das cenas do jogo. Na cena de batalha ela para (a batalha tem a propria musica).")]
+    public AudioClip musicaCenario;
+    [Range(0f, 1f)] public float volumeMusica = 0.25f;
+    public string cenaDoMenu = "MenuPrincipal";
+    public string cenaDeBatalha = "ModoBatalha";
+
+    [Header("Volume das Opcoes")]
+    [Tooltip("MainMixer: o slider de volume das Opcoes controla ele. Todos os sons passam por aqui.")]
+    public AudioMixer mixer;
+
+    
+[Header("Passos do Xomi")]
     public bool passosAutomaticos = true;
     [Tooltip("Segundos entre um passo e outro. Menor = passos mais rapidos.")]
     public float intervaloEntrePassos = 0.35f;
@@ -66,6 +83,11 @@ public class GerenciadorSons : MonoBehaviour
     private const int TamanhoDoPool = 6;
     private AudioSource[] pool;
     private int proximaFonte;
+    private AudioSource fonteMusica;
+    private AudioSource fontePassos;
+
+    private AudioMixerGroup grupoMixer;
+
 
     // passos
     private Transform xomi;
@@ -92,7 +114,7 @@ public class GerenciadorSons : MonoBehaviour
         Instantiate(prefab);
     }
 
-    private void Awake()
+private void Awake()
     {
         if (Instancia != null && Instancia != this)
         {
@@ -104,14 +126,36 @@ public class GerenciadorSons : MonoBehaviour
         name = "GerenciadorSons";
         DontDestroyOnLoad(gameObject);
 
+        if (mixer != null)
+        {
+            AudioMixerGroup[] grupos = mixer.FindMatchingGroups("Master");
+            if (grupos.Length > 0) grupoMixer = grupos[0];
+        }
+
         pool = new AudioSource[TamanhoDoPool];
         for (int i = 0; i < TamanhoDoPool; i++)
         {
             AudioSource a = gameObject.AddComponent<AudioSource>();
             a.playOnAwake = false;
             a.spatialBlend = 0f;
+            a.outputAudioMixerGroup = grupoMixer;
             pool[i] = a;
         }
+
+        fonteMusica = gameObject.AddComponent<AudioSource>();
+        fonteMusica.playOnAwake = false;
+        fonteMusica.spatialBlend = 0f;
+        fonteMusica.loop = true;
+        fonteMusica.outputAudioMixerGroup = grupoMixer;
+
+        fontePassos = gameObject.AddComponent<AudioSource>();
+        fontePassos.playOnAwake = false;
+        fontePassos.spatialBlend = 0f;
+        fontePassos.loop = true;
+        fontePassos.outputAudioMixerGroup = grupoMixer;
+
+        AplicarVolumeSalvo();
+        
     }
 
     private void OnEnable()
@@ -201,7 +245,7 @@ public class GerenciadorSons : MonoBehaviour
 
     // ================= automaticos =================
 
-    private void AoCarregarCena(Scene cena, LoadSceneMode modo)
+private void AoCarregarCena(Scene cena, LoadSceneMode modo)
     {
         xomi = null;
         movimento = null;
@@ -212,11 +256,63 @@ public class GerenciadorSons : MonoBehaviour
         proximaBuscaXomi = 0f;
         proximaBuscaInventario = 0f;
 
+        if (fontePassos != null) { fontePassos.Stop(); fontePassos.clip = null; }
+        AplicarVolumeSalvo();
+        LigarSonsNoMixer();
+        TocarMusicaDaCena(cena.name);
+
         if (sonsDeBotaoAutomaticos) AdicionarSomNosBotoes();
     }
 
-    private void Start()
+    // ================= musica e volume =================
+
+    // O slider das Opcoes grava "volume" no PlayerPrefs; aqui ele vale em qualquer cena, nao so no menu.
+    private void AplicarVolumeSalvo()
     {
+        if (mixer == null) return;
+        float valor = PlayerPrefs.GetFloat("volume", 1f);
+        mixer.SetFloat("MasterVolume", Mathf.Log10(Mathf.Max(valor, 0.0001f)) * 20f);
+    }
+
+    // Qualquer AudioSource da cena sem grupo (rato, buraco, Tulipa...) passa a obedecer o slider de volume.
+    private void LigarSonsNoMixer()
+    {
+        if (grupoMixer == null) return;
+        AudioSource[] todas = FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (int i = 0; i < todas.Length; i++)
+        {
+            if (todas[i].outputAudioMixerGroup == null) todas[i].outputAudioMixerGroup = grupoMixer;
+        }
+    }
+
+    private void TocarMusicaDaCena(string nomeDaCena)
+    {
+        if (fonteMusica == null) return;
+        
+AudioClip desejada = null;
+        if (nomeDaCena == cenaDoMenu) desejada = musicaMenu;
+        else if (nomeDaCena != cenaDeBatalha) desejada = musicaCenario;
+
+        if (desejada == null)
+        {
+            fonteMusica.Stop();
+            fonteMusica.clip = null;
+            return;
+        }
+
+        fonteMusica.volume = volumeMusica;
+        // mesma musica continua de onde esta (nao reinicia ao trocar de cena do jogo)
+        if (fonteMusica.clip == desejada && fonteMusica.isPlaying) return;
+
+        fonteMusica.clip = desejada;
+        fonteMusica.Play();
+    }
+
+private void Start()
+    {
+        LigarSonsNoMixer();
+        // a primeira cena carrega antes do sceneLoaded deste objeto existir: toca a musica dela agora
+        TocarMusicaDaCena(SceneManager.GetActiveScene().name);
         if (sonsDeBotaoAutomaticos) AdicionarSomNosBotoes();
     }
 
@@ -236,10 +332,11 @@ public class GerenciadorSons : MonoBehaviour
         if (sonsDePausaEInventarioAutomaticos) AtualizarPausaEInventario();
     }
 
-    private void AtualizarPassos()
+private void AtualizarPassos()
     {
         if (xomi == null)
         {
+            ParouDeAndar();
             if (Time.unscaledTime >= proximaBuscaXomi)
             {
                 proximaBuscaXomi = Time.unscaledTime + 0.5f;
@@ -256,7 +353,7 @@ public class GerenciadorSons : MonoBehaviour
         if (Time.timeScale <= 0f || Time.deltaTime <= 0f)
         {
             ultimaPosicao = xomi.position;
-            andandoAntes = false;
+            ParouDeAndar();
             return;
         }
 
@@ -266,24 +363,42 @@ public class GerenciadorSons : MonoBehaviour
 
         // velocidade absurda = teletransporte (carregar save, trocar de lugar): nao e passo
         bool andando = velocidade >= velocidadeMinima && velocidade < 40f && (movimento == null || movimento.enabled);
-
         if (!andando)
         {
-            andandoAntes = false;
+            ParouDeAndar();
             return;
         }
 
-        if (!andandoAntes)
-        {
-            andandoAntes = true;
-            proximoPasso = Time.time + 0.1f;
-        }
+        // O arquivo Passos e longo (varios passos seguidos): toca em loop enquanto anda e pausa quando para.
+        EntradaSom entrada = ProcurarEntrada(Som.Passo);
+        if (entrada == null || entrada.clips == null || entrada.clips.Length == 0 || entrada.clips[0] == null) return;
 
-        if (Time.time >= proximoPasso)
+        if (fontePassos.clip != entrada.clips[0])
         {
-            Tocar(Som.Passo);
-            proximoPasso = Time.time + intervaloEntrePassos;
+            fontePassos.clip = entrada.clips[0];
+            fontePassos.Stop();
         }
+        fontePassos.volume = entrada.volume * volumeGeral;
+        if (!fontePassos.isPlaying)
+        {
+            fontePassos.UnPause(); // continua de onde parou
+            if (!fontePassos.isPlaying) fontePassos.Play();
+        }
+    }
+
+    private void ParouDeAndar()
+    {
+        if (fontePassos != null && fontePassos.isPlaying) fontePassos.Pause();
+    }
+
+    private EntradaSom ProcurarEntrada(Som som)
+    {
+        if (sons == null) return null;
+        for (int i = 0; i < sons.Length; i++)
+        {
+            if (sons[i] != null && sons[i].som == som) return sons[i];
+        }
+        return null;
     }
 
     private void AtualizarPausaEInventario()

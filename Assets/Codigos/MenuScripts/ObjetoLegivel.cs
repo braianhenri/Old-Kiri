@@ -98,6 +98,7 @@ public class ObjetoLegivel : MonoBehaviour
         }
 
         lendo = true;
+        GerenciadorSons.Tocar(Som.Papel);
         podeFechar = false;
         if (iconeInteracao != null) iconeInteracao.SetActive(false);
         if (travarJogadorLendo) CutsceneUtil.TravarXomi(true);

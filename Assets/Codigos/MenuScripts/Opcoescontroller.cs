@@ -50,8 +50,7 @@ public class OpcoesController : MonoBehaviour
         }
 
         // ---- Configura o slider de brilho (só roda se estiver conectado) ----
-        if (sliderBrilho != null && volumeGlobal != null &&
-            volumeGlobal.profile.TryGet(out colorAdjustments))
+        if (sliderBrilho != null)
         {
             sliderBrilho.minValue = -2f;
             sliderBrilho.maxValue = 2f;
@@ -116,10 +115,7 @@ public class OpcoesController : MonoBehaviour
 
     public void AplicarBrilho(float valor)
     {
-        if (colorAdjustments != null)
-            colorAdjustments.postExposure.value = valor;
-
-        PlayerPrefs.SetFloat("brilho", valor);
+        BrilhoGlobal.Definir(valor); // vale no jogo todo (menu e cenas) e ja salva no PlayerPrefs
     }
 
     public void MudarResolucao(int indice)

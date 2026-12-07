@@ -101,6 +101,13 @@ public class SomBatalha : MonoBehaviour
     {
         if (fonteEfeitos == null) return;
 
+        // Taison saca a faca: usa o "Som faca" do GerenciadorSons (a menos que voce arraste outro clip aqui)
+        if (evento == Evento.FacaSaca && facaSaca == null)
+        {
+            GerenciadorSons.Tocar(Som.Faca);
+            return;
+        }
+
         AudioClip clip = Obter(evento);
         if (clip != null) fonteEfeitos.PlayOneShot(clip, volumeEfeitos);
 

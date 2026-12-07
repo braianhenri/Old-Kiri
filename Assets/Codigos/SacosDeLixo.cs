@@ -73,6 +73,7 @@ public class SacosDeLixo : MonoBehaviour
 
         saco.Concluir();
         MostrarMensagem("Você achou uma faca!");
+        GerenciadorSons.Tocar(Som.Faca);
         PopupItemRecebido.Mostrar(itemFaca.SpriteItem, 1, canvas, mensagem.font);
     }
 

@@ -67,7 +67,6 @@ private void Update()
         float dist = xomi != null ? Vector2.Distance(xomi.position, transform.position) : float.MaxValue;
         bool perto = xomi != null
             && Time.timeScale > 0f
-            && !BatalhaRato.EmBatalha
             && MovimentoLiberado(xomi)
             && !BuscaSacoLixo.UsandoTeclaE
             && !PapelLista.Lendo

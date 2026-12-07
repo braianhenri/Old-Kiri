@@ -271,7 +271,6 @@ public static class SistemaSaves
 
         string cena = SceneManager.GetActiveScene().name;
         if (cena == "MenuPrincipal" || cena == "ModoBatalha") return;
-        if (BatalhaRato.EmBatalha) return;
         if (pendente != null) return; // ainda carregando um save
 
         Gravar(SlotAtual, Capturar());
